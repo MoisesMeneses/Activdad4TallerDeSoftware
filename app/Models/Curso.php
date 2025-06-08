@@ -46,4 +46,12 @@ class Curso extends Model
         return $this->belongsToMany(Materia::class)
             ->using(pivot\CursoMateria::class);
     }
+
+    // Horarios del curso
+
+    public function horarios()
+    {
+        return $this->hasMany(pivot\CursoMateriaHorario::class, 'curso_id');
+    }
+    
 }
