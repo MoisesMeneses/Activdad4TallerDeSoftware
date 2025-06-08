@@ -60,3 +60,39 @@ describe('DocenteRequest', function () {
                 '', // vacio
             ]);
 });
+
+describe('Insersion de Docente', function () {
+    test('Inserta un docente valido', function () {
+        $docente_data = [
+            'ci' => '12345678',
+            'nombres' => 'Maria',
+            'apell_pat' => 'Lopez',
+            'apell_mat' => 'Martinez',
+            'carga_horaria' => 30,
+        ];
+
+        $request = new StoreDocenteRequest();
+        $validator = Validator::make($docente_data, $request->rules());
+        expect($validator->fails())->toBeFalse();
+
+        $docente = Docente::create($docente_data);
+        expect($docente)->toBeInstanceOf(Docente::class);
+        expect($docente->ci)->toBe('12345678');
+    });
+
+    test('No inserta docente con CI duplicado', function () {
+        $docente_data = [
+            'ci' => '12345678',
+            'nombres' => 'Carlos',
+            'apell_pat' => 'Gomez',
+            'apell_mat' => 'Fernandez',
+            'carga_horaria' => 25,
+        ];
+
+        Docente::create($docente_data);
+
+        $request = new StoreDocenteRequest();
+        $validator = Validator::make($docente_data, $request->rules());
+        expect($validator->fails())->toBeTrue();
+    });
+});
