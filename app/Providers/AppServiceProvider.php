@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use Illuminate\Support\Pluralizer;
 use Illuminate\Support\ServiceProvider;
+use Route;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -21,5 +22,12 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Pluralizer::useLanguage('spanish');
+        // Cambiar verbos de rutas
+        Route::resourceVerbs([
+            'create' => 'crear',
+            'edit' => 'editar',
+            'update' => 'actualizar',
+            'destroy' => 'eliminar',
+        ]);
     }
 }
