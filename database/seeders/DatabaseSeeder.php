@@ -22,6 +22,8 @@ class DatabaseSeeder extends Seeder
             CursoSeeder::class,
             EstudianteSeeder::class,
             MateriaSeeder::class,
+            PersonalSeeder::class,
+            RolSeeder::class,
         ]);
     }
 }
