@@ -24,7 +24,7 @@ class StoreDocenteRequest extends FormRequest
         return [
             // Validar tamaño maximo de CI a 20 numeros
             'ci' => 'required|numeric|unique:docentes,ci',
-            'nombres' => 'required|string|max:100',
+            'nombres' => 'required|alpha|string|max:100',
             'apell_pat' => '|nullable|string|max:50',
             'apell_mat' => 'nullable|string|max:50',
             'carga_horaria' => 'required|integer|min:0',
