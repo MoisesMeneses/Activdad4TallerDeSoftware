@@ -1,4 +1,4 @@
-INSERT INTO `docentes` (`ci`, `nombres`, `apell_paterno`, `apell_materno`, `carga_horaria`) VALUES
+INSERT INTO `personal` (`ci`, `nombres`, `apell_paterno`, `apell_materno`, `carga_horaria`) VALUES
 	('1284160', 'Carlos', 'Martínez', 'Bernal', 0),
 	('3656752', 'Fausto', 'Caceres', 'Alvarez', 0),
 	('1313625', 'Victor', 'Soliz', 'Chacón', 0),

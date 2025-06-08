@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('docentes', function (Blueprint $table) {
+        Schema::create('personal', function (Blueprint $table) {
             $table->string('ci',20)->primary();
             $table->string('nombres', 100);
             $table->string('apell_paterno', 50)->nullable();
@@ -28,6 +28,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('docentes');
+        Schema::dropIfExists('personal');
     }
 };
