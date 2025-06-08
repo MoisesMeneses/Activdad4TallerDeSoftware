@@ -19,7 +19,7 @@ return new class extends Migration
             $table->time('hora_inicio')->nullable();
             $table->time('hora_fin')->nullable();
             // curso_id y materia_id deben ser únicos juntos
-            $table->unique(['curso_id', 'materia_id'], 'curso_materia_unique');
+            $table->unique(['curso_id', 'materia_id'], 'curso_materia_horario_unique');
             $table->timestamps();
         });
     }
