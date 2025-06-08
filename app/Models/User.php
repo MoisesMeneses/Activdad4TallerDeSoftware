@@ -17,6 +17,7 @@ class User extends Authenticatable
      *
      * @var array<int, string>
      */
+    protected $table = 'usuarios'; // Nombre de la tabla
     protected $fillable = [
         'name',
         'email',
