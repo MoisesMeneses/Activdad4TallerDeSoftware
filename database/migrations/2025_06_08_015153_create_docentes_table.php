@@ -14,8 +14,8 @@ return new class extends Migration
         Schema::create('docentes', function (Blueprint $table) {
             $table->string('ci',20)->primary();
             $table->string('nombres', 100);
-            $table->string('apell_pat', 50)->nullable();
-            $table->string('apell_mat', 50)->nullable();
+            $table->string('apell_paterno', 50)->nullable();
+            $table->string('apell_materno', 50)->nullable();
             $table->unsignedSmallInteger('carga_horaria')->default(0);
             // Horarios libres
             $table->json('horarios_libres')->nullable();

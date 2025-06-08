@@ -13,8 +13,8 @@ describe('DocenteRequest', function () {
     $docente_base = [
         'ci' => '123456',
         'nombres' => 'Juan',
-        'apell_pat' => 'Perez',
-        'apell_mat' => 'Gomez',
+        'apell_paterno' => 'Perez',
+        'apell_materno' => 'Gomez',
         'carga_horaria' => 20,
     ];
     test('Falla si el CI es invalido', function ($ci) use ($docente_base) {
@@ -66,8 +66,8 @@ describe('Insersion de Docente', function () {
         $docente_data = [
             'ci' => '12345678',
             'nombres' => 'Maria',
-            'apell_pat' => 'Lopez',
-            'apell_mat' => 'Martinez',
+            'apell_paterno' => 'Lopez',
+            'apell_materno' => 'Martinez',
             'carga_horaria' => 30,
         ];
 
