@@ -16,8 +16,8 @@ class Docente extends Model
     protected $fillable = [
         'ci',
         'nombres',
-        'apell_paterno',
-        'apell_materno',
+        'apell_pat',
+        'apell_mat',
         'carga_horaria',
     ];
 }
