@@ -24,38 +24,6 @@
 -- Volcando datos para la tabla prueba_colegio.curso_materia: ~210 rows (aproximadamente)
 
 -- Volcando datos para la tabla prueba_colegio.docentes: ~31 rows (aproximadamente)
-INSERT INTO `docentes` (`id_docente`, `ci`, `nombres`, `apell_paterno`, `apell_materno`, `carga_horaria`) VALUES
-	(1, '1284160', 'Carlos', 'Martínez', 'Bernal', 0),
-	(2, '3656752', 'Fausto', 'Caceres', 'Alvarez', 0),
-	(3, '1313625', 'Victor', 'Soliz', 'Chacón', 0),
-	(4, '3113625', 'Marlene', 'Baldiviezo', 'Díaz', 0),
-	(5, '7182607', 'Zunilda', 'Flores', 'Aguilar', 0),
-	(6, '5710821', 'Angélica', 'Tobado', 'Pinto', 0),
-	(7, '5538731', 'Miriam Bertha', 'Miranda', 'Ramos', 0),
-	(8, '5443391', 'Nancy Marlene', 'Mamani', 'Mamani', 0),
-	(9, '5501979', 'Jose', 'Ortega', 'Llanos', 0),
-	(10, '5558688', 'Lourdes', 'Jallaza', 'Viracocha', 0),
-	(11, '5378495', 'Eliana Cecilia', 'Ramírez', 'Ponce', 0),
-	(12, '3857485', 'David', 'Guzmán', 'Johnny Marcelo', 0),
-	(13, '13080425', 'Pedro', 'Machaca', 'Achocalla', 0),
-	(14, '850601', 'Jose Carlos', 'Callapino', 'Ortiz', 0),
-	(15, '18274061', 'Hugina', 'Echeverría', 'Hernán', 0),
-	(16, '5536741', 'Rebeca', 'Sánchez', 'Villanueva', 0),
-	(17, '5110506', 'Fausto Jose', 'Limachi', 'Lizarazu', 0),
-	(18, '3686393', 'Melania', 'Romero', 'Martínez', 0),
-	(19, '6560306', 'Herminia', 'Cruz', 'Palma', 0),
-	(20, '5500576', 'Patricia Maria', 'Pérez', 'Pérez', 0),
-	(21, '5592695', 'Guido', 'Montoya', 'Villegas', 0),
-	(22, '5541210', 'Juan Carlos', 'Mamani', 'Ballesteros', 0),
-	(23, '5086942', 'Mónica Irene', 'Aguirre', 'Garabito', 0),
-	(24, '5117934', 'Narda Jimena', 'Condori', 'Soto', 0),
-	(25, '4007890', 'Gustavo Wilfredo', 'Castro', 'Gutiérrez', 0),
-	(26, '3842892', 'Lorenzo', 'García', 'Escalier', 0),
-	(27, '6629321', 'Elizabeth', 'Martínez', 'Coque', 0),
-	(28, '3663738', 'Nora', 'Jesús', 'Villegas', 0),
-	(29, '5571262', 'Eduardo Rene', 'Morales', 'Flores', 0),
-	(30, '5509730', 'Tatiana Karen', 'Copa', 'Gutiérrez', 0),
-	(31, '5543030', 'Silvia', 'Callahuanca', 'Mendez', 0);
 
 -- Volcando datos para la tabla prueba_colegio.estudiantes: ~602 rows (aproximadamente)
 
