@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Curso extends Model
@@ -37,5 +38,12 @@ class Curso extends Model
     public function estudiantes(): HasMany
     {
         return $this->hasMany(Estudiante::class);
+    }
+
+    // Relacion con materias a traves de la tabla pivot CursoMateria
+    public function materias(): BelongsToMany
+    {
+        return $this->belongsToMany(Materia::class)
+            ->using(pivot\CursoMateria::class);
     }
 }
