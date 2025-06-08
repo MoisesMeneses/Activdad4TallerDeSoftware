@@ -19,25 +19,7 @@
 -- Volcando datos para la tabla prueba_colegio.asistencias_estudiantes: ~0 rows (aproximadamente)
 
 -- Volcando datos para la tabla prueba_colegio.cursos: ~18 rows (aproximadamente)
-INSERT INTO `cursos` (`id_curso`, `grado`, `paralelo`) VALUES
-	(1, 'Primero', 'A'),
-	(2, 'Primero', 'B'),
-	(3, 'Primero', 'C'),
-	(4, 'Segundo', 'A'),
-	(5, 'Segundo', 'B'),
-	(6, 'Segundo', 'C'),
-	(7, 'Tercero', 'A'),
-	(8, 'Tercero', 'B'),
-	(9, 'Tercero', 'C'),
-	(10, 'Cuarto', 'A'),
-	(11, 'Cuarto', 'B'),
-	(12, 'Cuarto', 'C'),
-	(13, 'Quinto', 'A'),
-	(14, 'Quinto', 'B'),
-	(15, 'Quinto', 'C'),
-	(16, 'Sexto', 'A'),
-	(17, 'Sexto', 'B'),
-	(18, 'Sexto', 'C');
+-- Cursos Migrados 
 
 -- Volcando datos para la tabla prueba_colegio.curso_materia: ~210 rows (aproximadamente)
 INSERT INTO `curso_materia` (`id_curso`, `id_materia`) VALUES
