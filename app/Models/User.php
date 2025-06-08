@@ -20,9 +20,10 @@ class User extends Authenticatable
      */
     protected $table = 'usuarios'; // Nombre de la tabla
     protected $fillable = [
-        'name',
         'email',
         'password',
+        'personal_ci',
+        'rol_id',
     ];
 
     /**
@@ -44,11 +45,4 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
     ];
-
-    // Relacion n a n con roles
-    public function roles(): BelongsToMany
-    {
-        return $this->belongsToMany(Rol::class)
-            ->using(pivot\RolUsuario::class);
-    }
 }

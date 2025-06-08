@@ -13,12 +13,12 @@ return new class extends Migration
     {
         Schema::create('usuarios', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
 
             $table->string('personal_ci', 20);
+            $table->unsignedTinyInteger('rol_id');
             $table->rememberToken();
             $table->timestamps();
             $table->foreign('personal_ci')
@@ -26,6 +26,12 @@ return new class extends Migration
                 ->on('personas')
                 ->onDelete('cascade')
                 ->onUpdate('cascade');
+            $table->foreign('rol_id')
+                ->references('id')
+                ->on('roles')
+                ->onDelete('cascade')
+                ->onUpdate('cascade');
+            $table->index(['personal_ci', 'rol_id'], 'idx_usuario_personal_rol');
         });
     }
 
