@@ -22,12 +22,14 @@ class StoreDocenteRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'ci'=>'required|string|max:20|unique:docentes,ci',
-            'nombres'=>'required|string|max:100',
-            'apell_pat'=>'|nullable|string|max:50',
-            'apell_mat'=>'nullable|string|max:50',
-            'carga_horaria'=>'required|integer|min:0',
-            'horarios_libres'=>'nullable|array',
+            // Validar tamaño maximo de CI a 20 numeros
+            'ci' => 'required|numeric|unique:docentes,ci',
+            'nombres' => 'required|string|max:100',
+            'apell_pat' => '|nullable|string|max:50',
+            'apell_mat' => 'nullable|string|max:50',
+            'carga_horaria' => 'required|integer|min:0',
+            'horarios_libres' => 'nullable|array',
+            //'complemento' => 'nullable|string|max:5', // Complemento de CI, opcional
         ];
     }
 }
