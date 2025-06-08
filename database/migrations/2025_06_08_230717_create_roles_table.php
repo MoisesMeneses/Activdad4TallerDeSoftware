@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('roles', function (Blueprint $table) {
-            $table->unsignedTinyInteger('id')->autoIncrement()->primary();
+            $table->unsignedTinyInteger('id')->autoIncrement();
             $table->string('nombre')->unique();
             $table->string('descripcion')->nullable();
             $table->boolean('activo')->default(true);            

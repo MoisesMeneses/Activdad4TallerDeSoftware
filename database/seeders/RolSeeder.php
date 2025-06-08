@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Rol;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -12,6 +13,15 @@ class RolSeeder extends Seeder
      */
     public function run(): void
     {
-        //
+        $roles = [
+            ['nombre' => 'administrador', 'descripcion' => 'Rol con acceso total al sistema'],
+            ['nombre' => 'docente', 'descripcion' => 'Rol para gestionar materias y cursos'],
+            ['nombre' => 'estudiante', 'descripcion' => 'Rol para acceder a sus cursos y materias'],
+            ['nombre' => 'secretaria', 'descripcion' => 'Rol para gestionar inscripciones y registros'],
+        ];
+
+        foreach ($roles as $role) {
+            Rol::create($role);
+        }
     }
 }
