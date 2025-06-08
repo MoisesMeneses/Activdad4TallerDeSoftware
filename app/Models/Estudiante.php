@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Estudiante extends Model
 {
@@ -22,4 +23,10 @@ class Estudiante extends Model
         'created_at',
         'updated_at',
     ];
+
+    // Relacion con curso
+    public function curso(): BelongsTo
+    {
+        return $this->belongsTo(Curso::class);
+    }
 }
