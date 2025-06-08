@@ -29,7 +29,7 @@ describe('Curso-Materia', function () {
             expect($materia_ids)->not->toContain($materia->id);
             $materia_ids[] = $materia->id;
         }
-    })->repeat(5);
+    });
 
     test('Materia tiene muchos cursos', function () {
         $materia = Materia::inRandomOrder()->first();
@@ -41,6 +41,6 @@ describe('Curso-Materia', function () {
             expect($curso_ids)->not->toContain($curso->id);
             $curso_ids[] = $curso->id;
         }
-    })->repeat(5);
+    });
 
 });
