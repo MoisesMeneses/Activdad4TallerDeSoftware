@@ -15,4 +15,20 @@ class Curso extends Model
         'grado',
         'paralelo',
     ];
+
+    protected $appends = [
+        'grado_ordinal',
+    ];
+
+    protected $hidden = [
+        'grado',
+    ];
+
+    // El grado es un numero entero entre 1 y 6
+    // Getter para grado en formato ordinal
+    public function getGradoOrdinalAttribute()
+    {
+        $ordinales = ['Primero', 'Segundo', 'Tercero', 'Cuarto', 'Quinto', 'Sexto'];
+        return $ordinales[$this->grado - 1] ?? null;
+    }
 }
