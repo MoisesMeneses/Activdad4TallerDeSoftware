@@ -15,6 +15,9 @@ return new class extends Migration
             $table->id();
             $table->foreignId('curso_id')->constrained();
             $table->foreignId('materia_id')->constrained();
+
+            // curso_id y materia_id deben ser únicos juntos
+            $table->unique(['curso_id', 'materia_id'], 'curso_materia_unique');
         });
     }
 
