@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Personal extends Model
 {
@@ -20,4 +21,10 @@ class Personal extends Model
         'apell_materno',
         'carga_horaria',
     ];
+
+    // Relacion con los horarios del personal
+    public function horarios(): HasMany
+    {
+        return $this->hasMany(HorarioPersonal::class);
+    }
 }

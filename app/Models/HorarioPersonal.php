@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class HorarioPersonal extends Model
 {
@@ -16,4 +17,10 @@ class HorarioPersonal extends Model
         'hora_fin',
         'libre',
     ];
+
+    // Relacion con personal
+    public function personal(): BelongsTo
+    {
+        return $this->belongsTo(Personal::class);
+    }
 }
