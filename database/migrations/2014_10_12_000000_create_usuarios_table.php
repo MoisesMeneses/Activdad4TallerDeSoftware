@@ -23,7 +23,7 @@ return new class extends Migration
             $table->timestamps();
             $table->foreign('personal_ci')
                 ->references('ci')
-                ->on('personas')
+                ->on('personal')
                 ->onDelete('cascade')
                 ->onUpdate('cascade');
             $table->foreign('rol_id')
