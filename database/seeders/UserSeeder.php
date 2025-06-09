@@ -21,5 +21,23 @@ class UserSeeder extends Seeder
         ]);
 
         $user->assignRole('admin');
+
+        // Creamos un usuario director
+        $user = User::create([
+            'email' => 'director@gmail.com',
+            'password' => bcrypt('12345678'),
+            'personal_ci' => '00000001',
+        ]);
+
+        $user->assignRole('director');
+
+        // Creamos un usuario docente
+        $user = User::create([
+            'email' => 'docente@gmail.com',
+            'password' => bcrypt('12345678'),
+            'personal_ci' => '00000002',
+        ]);
+
+        $user->assignRole('docente');
     }
 }

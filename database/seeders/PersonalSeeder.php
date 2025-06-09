@@ -25,7 +25,23 @@ class PersonalSeeder extends Seeder
         Personal::create([
             'ci'=> '00000000',
             'nombres' => 'Administrador',
-            'apell_paterno' => '',
+            'apell_paterno' => 'Test',
+            'apell_materno' => '',
+            'carga_horaria' => 0,
+        ]);
+        // Creamos un personal Director
+        Personal::create([
+            'ci'=> '00000001',
+            'nombres' => 'Director',
+            'apell_paterno' => 'Test',
+            'apell_materno' => '',
+            'carga_horaria' => 0,
+        ]);
+        // Creamos un personal Docente
+        Personal::create([
+            'ci'=> '00000002',
+            'nombres' => 'Docente',
+            'apell_paterno' => 'Test',
             'apell_materno' => '',
             'carga_horaria' => 0,
         ]);
