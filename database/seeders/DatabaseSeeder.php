@@ -24,6 +24,7 @@ class DatabaseSeeder extends Seeder
             MateriaSeeder::class,
             PersonalSeeder::class,
             RolSeeder::class,
+            UserSeeder::class,
         ]);
     }
 }
