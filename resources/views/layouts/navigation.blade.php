@@ -13,7 +13,7 @@
 
         <!-- User Info & Dropdown -->
         <div class="mt-10 border-t pt-4">
-            <div class="text-gray-800 font-semibold">{{ Auth::user()->name }}</div>
+            <div class="text-gray-800 font-semibold">{{ Auth::user()->nombre_completo }}</div>
             <div class="text-gray-500 text-sm">{{ Auth::user()->email }}</div>
 
             <x-dropdown align="right" width="48" class="mt-2">

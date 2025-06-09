@@ -4,6 +4,7 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -45,4 +46,19 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
     ];
+
+    // Relacion con el modelo Personal
+    public function personal(): BelongsTo
+    {
+        return $this->belongsTo(Personal::class);
+    }
+
+    // Obtener el nombre del usuario
+    public function getNombreCompletoAttribute(): string
+    {
+        if($this->personal) {
+            return $this->personal->nombres . ' ' . $this->personal->apell_materno . ' ' . $this->personal->apell_paterno;
+        }
+        return null;
+    }
 }
