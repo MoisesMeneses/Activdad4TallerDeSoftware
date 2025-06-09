@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\EstudianteController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -39,6 +40,8 @@ Route::middleware(['auth', 'role:admin'])->prefix('/admin')->group(function () {
     Route::get('/health', function () {
         return 'Ruta de salud del admin';
     })->name('admin.health');
+
+    Route::resource('estudiantes',EstudianteController::class);
 });
 
 // Rutas para directores

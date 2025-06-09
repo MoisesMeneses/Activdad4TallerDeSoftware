@@ -44,8 +44,8 @@
                 {{ __('Inicio') }}
             </x-nav-link>
             <!-- Puedes agregar más enlaces aquí -->
-             <x-nav-link :href="route('usuarios')" :active="request()->routeIs('dashboard')">
-                {{ __('Usuarios') }}
+             <x-nav-link :href="route('estudiantes.index')" :active="request()->routeIs('estudiantes.index')">
+                {{ __('Estudiantes') }}
             </x-nav-link>
             <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                 {{ __('Docentes') }}
@@ -69,7 +69,7 @@
     </div>
 
     <!-- Contenido principal -->
-    <div class="flex-1 p-6">
+    <div class="flex-1 p-1">
         @yield('content')
     </div>
 </div>
