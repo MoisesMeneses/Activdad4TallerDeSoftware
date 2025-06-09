@@ -55,9 +55,11 @@
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap">
                                     <div class="flex space-x-2">
-                                        <a href="{{ route('estudiantes.show', $estudiante->id) }}" class="text-blue-600 hover:text-blue-900">Ver</a>
-                                        <a href="{{ route('estudiantes.edit', $estudiante->id) }}" class="text-yellow-600 hover:text-yellow-900">Editar</a>
-                                        <form action="{{ route('estudiantes.destroy', $estudiante->id) }}" method="POST" onsubmit="return confirm('¿Estás seguro de eliminar este estudiante?');">
+                                        <a 
+                                            href="{{ route('curso.estudiantes.show', ['curso' => $curso->id, 'estudiante' => $estudiante->id]) }}"
+                                            class="text-blue-600 hover:text-blue-900">Ver</a>
+                                        <a href="{{ route('curso.estudiantes.edit', ['curso' => $curso->id, 'estudiante' => $estudiante->id]) }}" class="text-yellow-600 hover:text-yellow-900">Editar</a>
+                                        <form action="{{ route('curso.estudiantes.destroy', ['curso' => $curso->id, 'estudiante' => $estudiante->id]) }}" method="POST" onsubmit="return confirm('¿Estás seguro de eliminar este estudiante?');">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="text-red-600 hover:text-red-900">Eliminar</button>
