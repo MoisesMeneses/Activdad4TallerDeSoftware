@@ -34,8 +34,23 @@ Route::middleware('auth')->group(function () {
 
 require __DIR__.'/auth.php';
 
+// Rutas para administradores
 Route::middleware(['auth', 'role:admin'])->prefix('/admin')->group(function () {
     Route::get('/health', function () {
         return 'Admin Health Check';
     })->name('admin.health');
+});
+
+// Rutas para directores
+Route::middleware(['auth', 'role:director'])->prefix('/director')->group(function () {
+    Route::get('/health', function () {
+        return 'Director Health Check';
+    })->name('director.health');
+});
+
+// Rutas para docentes
+Route::middleware(['auth', 'role:docente'])->prefix('/docente')->group(function () {
+    Route::get('/health', function () {
+        return 'Docente Health Check';
+    })->name('docente.health');
 });
