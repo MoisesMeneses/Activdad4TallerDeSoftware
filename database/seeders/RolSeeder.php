@@ -15,8 +15,8 @@ class RolSeeder extends Seeder
     {
         $roles = [
             ['nombre' => 'administrador', 'descripcion' => 'Rol con acceso total al sistema'],
+            ['nombre' => 'director', 'descripcion' => 'Rol para gestionar la institución y personal'],
             ['nombre' => 'docente', 'descripcion' => 'Rol para gestionar materias y cursos'],
-            ['nombre' => 'estudiante', 'descripcion' => 'Rol para acceder a sus cursos y materias'],
             ['nombre' => 'secretaria', 'descripcion' => 'Rol para gestionar inscripciones y registros'],
         ];
 
