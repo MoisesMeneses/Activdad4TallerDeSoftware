@@ -11,7 +11,8 @@ class StoreEstudianteRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        // Permitir a los roles de administrador y director
+        return $this->user()->hasAnyRole(['admin', 'director']);
     }
 
     /**
@@ -22,7 +23,12 @@ class StoreEstudianteRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'ci' => 'string|max:20|unique:estudiantes,ci|nullable',
+            'nombres' => 'required|string|max:100',
+            'apell_paterno' => 'string|max:50|nullable',
+            'apell_materno' => 'string|max:50|nullable',
+            'nombre_tutor' => 'string|max:100|nullable',
+            'telefono_tutor' => 'string|max:20|nullable',
         ];
     }
 }

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreEstudianteRequest;
 use App\Models\Curso;
 use App\Models\Estudiante;
 use Illuminate\Http\Request;
@@ -33,9 +34,13 @@ class CursoEstudianteController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request, Curso $curso)
+    public function store(StoreEstudianteRequest $request, Curso $curso)
     {
-        //
+        $datos = $request->validated();
+        //return $datos;
+        $estudiante = $curso->estudiantes()->create($datos);
+        return redirect()->route('curso.estudiantes.index', $curso)
+            ->with('success', 'Estudiante creado correctamente.');
     }
 
     /**
