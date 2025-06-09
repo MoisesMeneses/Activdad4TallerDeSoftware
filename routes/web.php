@@ -33,3 +33,9 @@ Route::middleware('auth')->group(function () {
 });
 
 require __DIR__.'/auth.php';
+
+Route::middleware(['auth', 'role:admin'])->prefix('/admin')->group(function () {
+    Route::get('/health', function () {
+        return 'Admin Health Check';
+    })->name('admin.health');
+});
