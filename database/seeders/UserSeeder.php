@@ -18,7 +18,6 @@ class UserSeeder extends Seeder
             'email' => 'admin@gmail.com',
             'password' => bcrypt('12345678'), 
             'personal_ci' => '00000000',
-            'rol_id' => 1,
         ]);
     }
 }
