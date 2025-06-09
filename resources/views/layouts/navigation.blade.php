@@ -44,25 +44,25 @@
                 {{ __('Inicio') }}
             </x-nav-link>
             <!-- Puedes agregar más enlaces aquí -->
-             <x-nav-link :href="route('usuarios')" :active="request()->routeIs('dashboard')">
+            <x-nav-link :href="route('usuarios')" :active="request()->routeIs('dashboard')">
                 {{ __('Usuarios') }}
             </x-nav-link>
-            <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
+            <x-nav-link :href="route('docentes')" :active="request()->routeIs('dashboard')">
                 {{ __('Docentes') }}
             </x-nav-link>
-            <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
+            <x-nav-link :href="route('estudiantes')" :active="request()->routeIs('dashboard')">
                 {{ __('Estudiantes') }}
             </x-nav-link>
-            <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
+            <x-nav-link :href="route('inventario')" :active="request()->routeIs('dashboard')">
                 {{ __('Inventario') }}
             </x-nav-link>
-            <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
+            <x-nav-link :href="route('vernotas')" :active="request()->routeIs('dashboard')">
                 {{ __('Ver Notas') }}
             </x-nav-link>
-            <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
+            <x-nav-link :href="route('horarios')" :active="request()->routeIs('dashboard')">
                 {{ __('Horarios') }}
             </x-nav-link>
-            <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
+            <x-nav-link :href="route('atrasos_estudiantes')" :active="request()->routeIs('dashboard')">
                 {{ __('Atrasos Estudiantes') }}
             </x-nav-link>
         </nav>

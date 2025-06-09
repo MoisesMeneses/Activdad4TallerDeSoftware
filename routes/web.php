@@ -21,10 +21,6 @@ Route::get('/', function () {
 Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
-Route::get('/usuarios', function () {
-    return view('usuarios');
-})->middleware(['auth', 'verified'])->name('usuarios');
-
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -39,6 +35,34 @@ Route::middleware(['auth', 'role:admin'])->prefix('/admin')->group(function () {
     Route::get('/health', function () {
         return 'Ruta de salud del admin';
     })->name('admin.health');
+
+    Route::get('/usuarios', function () {
+        return view('usuarios');
+    })->middleware(['auth', 'verified'])->name('usuarios');
+    
+    Route::get('/docentes', function () {
+        return view('docentes');
+    })->middleware(['auth', 'verified'])->name('docentes');
+    
+    Route::get('/estudiantes', function () {
+        return view('estudiantes');
+    })->middleware(['auth', 'verified'])->name('estudiantes');
+
+    Route::get('/inventario', function () {
+        return view('inventario');
+    })->middleware(['auth', 'verified'])->name('inventario');
+
+    Route::get('/vernotas', function () {
+        return view('vernotas');
+    })->middleware(['auth', 'verified'])->name('vernotas');
+
+    Route::get('/horarios', function () {
+        return view('horarios');
+    })->middleware(['auth', 'verified'])->name('horarios');
+
+    Route::get('/atrasos_estudiantes', function () {
+        return view('atrasos_estudiantes');
+    })->middleware(['auth', 'verified'])->name('atrasos_estudiantes');
 });
 
 // Rutas para directores
