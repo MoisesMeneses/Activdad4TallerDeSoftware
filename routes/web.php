@@ -46,7 +46,6 @@ Route::middleware(['auth', 'role:admin'])->prefix('/admin')->group(function () {
         return view('docentes');
     })->middleware(['auth', 'verified'])->name('docentes');
     
-    Route::resource('estudiantes', EstudianteController::class);
     // Ruta de estudiantes relacionado con curso
     Route::resource('curso.estudiantes', CursoEstudianteController::class);
 
