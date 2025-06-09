@@ -39,5 +39,14 @@ class UserSeeder extends Seeder
         ]);
 
         $user->syncRoles('docente');
+
+        // Creamos un usuario secretaria
+        $user = User::create([
+            'email' => 'secretaria@gmail.com',
+            'password' => bcrypt('12345678'),
+            'personal_ci' => '00000003',
+        ]);
+
+        $user->syncRoles('secretaria');
     }
 }

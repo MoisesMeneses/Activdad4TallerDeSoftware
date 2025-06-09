@@ -17,6 +17,7 @@ class RoleSeeder extends Seeder
             'admin',
             'director',
             'docente',
+            'secretaria',
         ];
         foreach ($roles as $rol) {
             Role::create(['name' => $rol]);
