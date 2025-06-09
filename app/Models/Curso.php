@@ -19,7 +19,7 @@ class Curso extends Model
     ];
 
     protected $appends = [
-        'grado_ordinal',
+        'grado_literal',
     ];
 
     protected $hidden = [
