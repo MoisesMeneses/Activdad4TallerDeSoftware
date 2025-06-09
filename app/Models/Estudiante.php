@@ -29,4 +29,9 @@ class Estudiante extends Model
     {
         return $this->belongsTo(Curso::class);
     }
+
+    public function getNombreCompletoAttribute()
+    {
+        return "{$this->nombres} {$this->apell_paterno} {$this->apell_materno}";
+    }
 }
