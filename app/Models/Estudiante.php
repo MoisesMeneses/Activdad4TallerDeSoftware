@@ -12,7 +12,7 @@ class Estudiante extends Model
 
     protected $fillable = [
         'ci',
-        'nombre',
+        'nombres',
         'apell_paterno',
         'apell_materno',
         'nombre_tutor',
