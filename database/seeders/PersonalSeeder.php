@@ -45,5 +45,14 @@ class PersonalSeeder extends Seeder
             'apell_materno' => '',
             'carga_horaria' => 0,
         ]);
+
+        // Creamos un personal Secretaria
+        Personal::create([
+            'ci'=> '00000003',
+            'nombres' => 'Secretaria',
+            'apell_paterno' => 'Test',
+            'apell_materno' => '',
+            'carga_horaria' => 0,
+        ]);
     }
 }
