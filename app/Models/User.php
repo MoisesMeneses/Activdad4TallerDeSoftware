@@ -35,7 +35,12 @@ class User extends Authenticatable
     protected $hidden = [
         'password',
         'remember_token',
+        'created_at',
+        'updated_at',
     ];
+
+    // añadir atributo rol a los atributos serializados
+    protected $appends = ['rol', 'nombre_completo'];
 
     /**
      * The attributes that should be cast.
@@ -61,4 +66,18 @@ class User extends Authenticatable
         }
         return null;
     }
+
+    // Obtener el rol del usuario
+    public function getRolAttribute(): string
+    {
+        $rol = $this->getRoleNames()->first();
+        $alias = [
+            'admin' => 'Administrador(a)',
+            'director' => 'Director(a)',
+            'docente' => 'Docente',
+        ];
+        return $alias[$rol] ?? null;
+
+    }
+
 }
