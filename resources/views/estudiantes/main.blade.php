@@ -10,13 +10,20 @@
             <section>
                 @include('estudiantes.partials.search-form')
             </section>
+            <!-- Boton para crear un nuevo estudiante -->
+            
             <main>
                 <!-- Comprobar si la variable $estudiantes está definida -->
                 @if ($estudiantes == null || $estudiantes->isEmpty())
                     <div class="bg-yellow-100 border-l-4 border-yellow-500 text-yellow-700 p-4 mb-4">
-                        <p>No se encontraron estudiantes para el curso seleccionado.</p>
+                        <p>Seleccione un curso para ver los estudiantes.</p>
                     </div>
                 @else
+                <div class="flex justify-start mb-4">
+                <a href="{{ route('estudiantes.create') }}" class="inline-flex items-center px-4 py-2 bg-green-800 text-white font-semibold rounded-md">
+                    Añadir Estudiante al Curso
+                </a>
+            </div>
                 <table class="min-w-full divide-y divide-gray-200">
                     <thead class="bg-gray-50">
                         <tr>

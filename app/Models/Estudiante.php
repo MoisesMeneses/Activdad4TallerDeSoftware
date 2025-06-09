@@ -24,10 +24,19 @@ class Estudiante extends Model
         'updated_at',
     ];
 
+    protected $appends = [
+        'nombre_curso',
+    ];
+
     // Relacion con curso
     public function curso(): BelongsTo
     {
         return $this->belongsTo(Curso::class);
+    }
+
+    public function getNombreCursoAttribute()
+    {
+        return $this->curso->nombre;
     }
 
     public function getNombreCompletoAttribute()

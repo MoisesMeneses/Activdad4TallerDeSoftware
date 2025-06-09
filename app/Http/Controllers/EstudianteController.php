@@ -33,7 +33,8 @@ class EstudianteController extends Controller
      */
     public function create()
     {
-        //
+        $cursos = Curso::all();
+        return view('estudiantes.create', compact('cursos'));
     }
 
     /**
