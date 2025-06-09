@@ -52,7 +52,7 @@ class RegisteredUserController extends Controller
             'personal_ci' => $request->personal_ci,
         ]);
         // Asignar el rol al usuario
-        $user->assignRole(Role::findById($request->rol_id));
+        $user->syncRoles(Role::findById($request->rol_id));
 
         event(new Registered($user));
 

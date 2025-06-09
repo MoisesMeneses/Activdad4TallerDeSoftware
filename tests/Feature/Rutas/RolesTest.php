@@ -9,7 +9,7 @@ describe('RutasRol',function () {
 
     test('verificar rutas exclusivas de administrador+autenticado', function () {
         $user = \App\Models\User::factory()->create();
-        $user->assignRole('admin');
+        $user->syncRoles('admin');
 
         $response = $this->actingAs($user)->get(route('admin.health'));
         expect($response->status())->toBe(200);
@@ -24,7 +24,7 @@ describe('RutasRol',function () {
 
     test('verificar rutas exclusivas de director+autenticado', function () {
         $user = \App\Models\User::factory()->create();
-        $user->assignRole('director');
+        $user->syncRoles('director');
 
         $response = $this->actingAs($user)->get(route('admin.health'));
         expect($response->status())->toBe(403);
@@ -38,7 +38,7 @@ describe('RutasRol',function () {
 
     test('verificar rutas exclusivas de docente+autenticado', function () {
         $user = \App\Models\User::factory()->create();
-        $user->assignRole('docente');
+        $user->syncRoles('docente');
 
         $response = $this->actingAs($user)->get(route('admin.health'));
         expect($response->status())->toBe(403);

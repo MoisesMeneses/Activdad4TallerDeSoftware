@@ -20,7 +20,7 @@ class UserSeeder extends Seeder
             'personal_ci' => '00000000',
         ]);
 
-        $user->assignRole('admin');
+        $user->syncRoles('admin');
 
         // Creamos un usuario director
         $user = User::create([
@@ -29,7 +29,7 @@ class UserSeeder extends Seeder
             'personal_ci' => '00000001',
         ]);
 
-        $user->assignRole('director');
+        $user->syncRoles('director');
 
         // Creamos un usuario docente
         $user = User::create([
@@ -38,6 +38,6 @@ class UserSeeder extends Seeder
             'personal_ci' => '00000002',
         ]);
 
-        $user->assignRole('docente');
+        $user->syncRoles('docente');
     }
 }
