@@ -60,8 +60,8 @@
             <x-input-label for="rol_id" :value="__('Rol')" />
             <select name="rol_id" id="rol_id" class="block mt-1 w-full">
                 <option value="" disabled selected>Seleccione un rol</option>
-                @foreach($roles as $role)
-                    <option value="{{ $role->id }}">{{ $role->nombre }}</option>
+                @foreach($roles as $rol)
+                    <option value="{{ $rol->id }}">{{ $rol->id.'-'.$rol->name }}</option>
                 @endforeach
             </select>
         </div>

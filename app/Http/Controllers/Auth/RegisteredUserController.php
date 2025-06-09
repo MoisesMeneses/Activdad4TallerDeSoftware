@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules;
 use Illuminate\View\View;
+use Spatie\Permission\Models\Role;
 
 class RegisteredUserController extends Controller
 {
@@ -24,7 +25,7 @@ class RegisteredUserController extends Controller
     {
         // Retornar la vista register con lista de personal
         $personas = Personal::all();
-        $roles = Rol::all();
+        $roles = Role::all();
         return view('auth.register', [
             'personas' => $personas,
             'roles' => $roles,
@@ -49,8 +50,9 @@ class RegisteredUserController extends Controller
             'email' => $request->email,
             'password' => Hash::make($request->password),
             'personal_ci' => $request->personal_ci,
-            'rol_id' => $request->rol_id,
         ]);
+        // Asignar el rol al usuario
+        $user->assignRole(Role::findById($request->rol_id));
 
         event(new Registered($user));
 
