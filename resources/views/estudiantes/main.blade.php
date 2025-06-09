@@ -23,6 +23,13 @@
                 <a href="{{ route('curso.estudiantes.create', $curso->id) }}" class="inline-flex items-center px-4 py-2 bg-green-800 text-white font-semibold rounded-md">
                     Añadir Estudiante al Curso
                 </a>
+
+                <!-- Mostar mensajes de insertar, actualizar o eliminar -->
+                @if (session('success'))
+                    <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative mb-4" role="alert">
+                        <strong class="font-bold">{{ session('success') }}</strong>
+                    </div>
+                @endif
             </div>
                 <table class="min-w-full divide-y divide-gray-200">
                     <thead class="bg-gray-50">
