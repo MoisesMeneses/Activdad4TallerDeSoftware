@@ -17,15 +17,6 @@
             <label for="apellido">Apellido</label>
             <input type="text" id="apellido" name="apellido" required>
         </div>
-        <div>
-            <label for="curso">Curso</label>
-            <select id="curso" name="curso" required>
-                <option value="">Seleccione un curso</option>
-                @foreach ($cursos as $curso)
-                    <option value="{{ $curso->id }}">{{ $curso->nombre }}</option>
-                @endforeach
-            </select>
-        </div>
 
         <div>
             <label for="nombre_tutor">Nombre del Tutor</label>
@@ -39,7 +30,7 @@
             <button type="submit" class="bg-gray-200 uppercase border border-gray-400 px-2 py-2">
                 Guardar
             </button>
-            <a href="{{ route('estudiantes.index') }}" class="bg-gray-200 uppercase border border-gray-400 px-2 py-2">
+            <a href="{{ route('curso.estudiantes.index', $curso->id) }}" class="bg-gray-200 uppercase border border-gray-400 px-2 py-2">
                 Cancelar
             </a>
         </div>

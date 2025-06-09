@@ -1,0 +1,72 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Curso;
+use App\Models\Estudiante;
+use Illuminate\Http\Request;
+
+class CursoEstudianteController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index(Curso $curso)
+    {
+        $estudiantes = $curso->estudiantes()
+            ->orderBy('apell_paterno')
+            ->orderBy('apell_materno')
+            ->orderBy('nombre')
+            ->get();
+        $cursos = Curso::all();
+        return view('estudiantes.main', compact('curso', 'estudiantes', 'cursos'));	
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create(Curso $curso)
+    {
+        return view('estudiantes.create', compact('curso'));
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request, Curso $curso)
+    {
+        //
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(Curso $curso, Estudiante $estudiante)
+    {
+        //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(Curso $curso, Estudiante $estudiante)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, Curso $curso, Estudiante $estudiante)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(Curso $curso, Estudiante $estudiante)
+    {
+        //
+    }
+}

@@ -20,7 +20,7 @@
                     </div>
                 @else
                 <div class="flex justify-start mb-4">
-                <a href="{{ route('estudiantes.create') }}" class="inline-flex items-center px-4 py-2 bg-green-800 text-white font-semibold rounded-md">
+                <a href="{{ route('curso.estudiantes.create', $curso->id) }}" class="inline-flex items-center px-4 py-2 bg-green-800 text-white font-semibold rounded-md">
                     Añadir Estudiante al Curso
                 </a>
             </div>

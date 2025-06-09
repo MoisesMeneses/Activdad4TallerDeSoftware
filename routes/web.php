@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CursoEstudianteController;
 use App\Http\Controllers\EstudianteController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -46,6 +47,9 @@ Route::middleware(['auth', 'role:admin'])->prefix('/admin')->group(function () {
     })->middleware(['auth', 'verified'])->name('docentes');
     
     Route::resource('estudiantes', EstudianteController::class);
+    // Ruta de estudiantes relacionado con curso
+    Route::resource('curso.estudiantes', CursoEstudianteController::class);
+
     Route::get('/inventario', function () {
         return view('inventario');
     })->middleware(['auth', 'verified'])->name('inventario');
