@@ -34,6 +34,11 @@ class Curso extends Model
         return $literales[$this->grado - 1] ?? null;
     }
 
+    public function getNombreAttribute()
+    {
+        return $this->grado_literal . ' ' . $this->paralelo;
+    }
+
     // Relacion con estudiantes
     public function estudiantes(): HasMany
     {

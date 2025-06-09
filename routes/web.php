@@ -45,10 +45,7 @@ Route::middleware(['auth', 'role:admin'])->prefix('/admin')->group(function () {
         return view('docentes');
     })->middleware(['auth', 'verified'])->name('docentes');
     
-    Route::get('/estudiantes', function () {
-        return view('estudiantes');
-    })->middleware(['auth', 'verified'])->name('estudiantes');
-
+    Route::resource('estudiantes', EstudianteController::class);
     Route::get('/inventario', function () {
         return view('inventario');
     })->middleware(['auth', 'verified'])->name('inventario');
