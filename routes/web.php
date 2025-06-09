@@ -37,20 +37,20 @@ require __DIR__.'/auth.php';
 // Rutas para administradores
 Route::middleware(['auth', 'role:admin'])->prefix('/admin')->group(function () {
     Route::get('/health', function () {
-        return 'Admin Health Check';
+        return 'Ruta de salud del admin';
     })->name('admin.health');
 });
 
 // Rutas para directores
 Route::middleware(['auth', 'role:director'])->prefix('/director')->group(function () {
     Route::get('/health', function () {
-        return 'Director Health Check';
+        return 'Ruta de salud del director';
     })->name('director.health');
 });
 
 // Rutas para docentes
 Route::middleware(['auth', 'role:docente'])->prefix('/docente')->group(function () {
     Route::get('/health', function () {
-        return 'Docente Health Check';
+        return 'Ruta de salud del docente';
     })->name('docente.health');
 });
