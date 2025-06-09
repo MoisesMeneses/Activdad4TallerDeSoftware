@@ -14,10 +14,12 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         // Creamos un usuario administrador
-        User::create([
+        $user = User::create([
             'email' => 'admin@gmail.com',
             'password' => bcrypt('12345678'), 
             'personal_ci' => '00000000',
         ]);
+
+        $user->assignRole('admin');
     }
 }
