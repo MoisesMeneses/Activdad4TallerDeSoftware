@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Models\Personal;
+use App\Models\Rol;
 use App\Models\User;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Auth\Events\Registered;
@@ -20,7 +22,13 @@ class RegisteredUserController extends Controller
      */
     public function create(): View
     {
-        return view('auth.register');
+        // Retornar la vista register con lista de personal
+        $personas = Personal::all();
+        $roles = Rol::all();
+        return view('auth.register', [
+            'personas' => $personas,
+            'roles' => $roles,
+        ]);
     }
 
     /**
@@ -31,15 +39,17 @@ class RegisteredUserController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $request->validate([
-            'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
+            'personal_ci' => ['required', 'string', 'exists:personal,ci'],
+            'rol_id' => ['required', 'exists:roles,id'],	
         ]);
 
         $user = User::create([
-            'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
+            'personal_ci' => $request->personal_ci,
+            'rol_id' => $request->rol_id,
         ]);
 
         event(new Registered($user));

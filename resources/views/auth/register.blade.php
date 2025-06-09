@@ -2,12 +2,6 @@
     <form method="POST" action="{{ route('register') }}">
         @csrf
 
-        <!-- Name -->
-        <div>
-            <x-input-label for="name" :value="__('Name')" />
-            <x-text-input id="name" class="block mt-1 w-full" type="text" name="name" :value="old('name')" required autofocus autocomplete="name" />
-            <x-input-error :messages="$errors->get('name')" class="mt-2" />
-        </div>
 
         <!-- Email Address -->
         <div class="mt-4">
@@ -39,6 +33,39 @@
             <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
         </div>
 
+        <div class="mt-4">
+            <!-- Select con la lista de personal(ci+nombres) -->
+            <x-input-label for="personal_ci" :value="__('Personal')" />
+            <select name="personal_ci" id="personal_ci" class="block mt-1 w-full">
+                <option value="" disabled selected>Seleccione un personal</option>
+                @foreach($personas as $personal)
+                    <option value="{{ $personal->ci }}">{{ $personal->ci }} - {{ $personal->nombres }}</option>
+                @endforeach
+            </select>
+        </div>
+
+        @php
+            // Imprimir todos los errores de validación
+            if ($errors->any()) {
+                echo '<div class="mt-4 text-red-600">';
+                foreach ($errors->all() as $error) {
+                    echo '<p>' . $error . '</p>';
+                }
+                echo '</div>';
+            }
+        @endphp
+
+        <div class="mt-4">
+            <!-- Select con la lista de roles -->
+            <x-input-label for="rol_id" :value="__('Rol')" />
+            <select name="rol_id" id="rol_id" class="block mt-1 w-full">
+                <option value="" disabled selected>Seleccione un rol</option>
+                @foreach($roles as $role)
+                    <option value="{{ $role->id }}">{{ $role->nombre }}</option>
+                @endforeach
+            </select>
+        </div>
+
         <div class="flex items-center justify-end mt-4">
             <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('login') }}">
                 {{ __('Already registered?') }}
@@ -48,5 +75,7 @@
                 {{ __('Register') }}
             </x-primary-button>
         </div>
+
+        
     </form>
 </x-guest-layout>
