@@ -14,10 +14,10 @@ class RolSeeder extends Seeder
     public function run(): void
     {
         $roles = [
-            ['nombre' => 'administrador', 'descripcion' => 'Rol con acceso total al sistema'],
-            ['nombre' => 'director', 'descripcion' => 'Rol para gestionar la institución y personal'],
-            ['nombre' => 'docente', 'descripcion' => 'Rol para gestionar materias y cursos'],
-            ['nombre' => 'secretaria', 'descripcion' => 'Rol para gestionar inscripciones y registros'],
+            ['id'=> 1, 'nombre' => 'administrador', 'descripcion' => 'Rol con acceso total al sistema'],
+            ['id'=> 2, 'nombre' => 'director', 'descripcion' => 'Rol para gestionar la institución y personal'],
+            ['id'=> 3, 'nombre' => 'docente', 'descripcion' => 'Rol para gestionar materias y cursos'],
+            ['id'=> 4, 'nombre' => 'secretaria', 'descripcion' => 'Rol para gestionar inscripciones y registros'],
         ];
 
         foreach ($roles as $role) {

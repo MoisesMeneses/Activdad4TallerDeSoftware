@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Personal;
 use DB;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -19,5 +20,14 @@ class PersonalSeeder extends Seeder
         }
         DB::unprepared($sql);
         $this->command->info('Personal seeded successfully.');
+
+        // Creamos un personal Administrador
+        Personal::create([
+            'ci'=> '00000000',
+            'nombres' => 'Administrador',
+            'apell_paterno' => '',
+            'apell_materno' => '',
+            'carga_horaria' => 0,
+        ]);
     }
 }
