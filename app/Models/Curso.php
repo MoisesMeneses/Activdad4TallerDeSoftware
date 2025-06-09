@@ -27,11 +27,11 @@ class Curso extends Model
     ];
 
     // El grado es un numero entero entre 1 y 6
-    // Getter para grado en formato ordinal
-    public function getGradoOrdinalAttribute()
+    // Getter para grado en formato literal
+    public function getGradoLiteralAttribute()
     {
-        $ordinales = ['Primero', 'Segundo', 'Tercero', 'Cuarto', 'Quinto', 'Sexto'];
-        return $ordinales[$this->grado - 1] ?? null;
+        $literales = ['Primero', 'Segundo', 'Tercero', 'Cuarto', 'Quinto', 'Sexto'];
+        return $literales[$this->grado - 1] ?? null;
     }
 
     // Relacion con estudiantes
