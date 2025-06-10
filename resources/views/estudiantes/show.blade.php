@@ -21,6 +21,17 @@
             <a href="{{ route('curso.estudiantes.index', $curso->id) }}" class="bg-gray-200 uppercase border border-gray-400 px-2 py-2">
                 Volver a la lista
             </a>
+            <form action="{{ route('curso.estudiantes.destroy', ['curso' => $curso->id, 'estudiante' => $estudiante->id]) }}" method="POST" class="inline">
+                @csrf
+                @method('DELETE')
+                <button type="submit"
+                    class="bg-red-500 text-white uppercase border border-gray-400 px-2 py-2"
+                    onclick="return confirm('¿Estás seguro de que deseas eliminar este estudiante?')"
+                >
+                    Eliminar
+                </button>
+            </form>
+
         </div>
     </div>
 
