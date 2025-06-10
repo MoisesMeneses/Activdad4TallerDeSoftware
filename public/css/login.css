@@ -1,0 +1,64 @@
+.login-form {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px 30px;
+    border-radius: 1rem;
+    max-width: 400px;
+    width: 100%;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.login-title {
+    font-size: 28px;
+    font-weight: 700;
+    text-align: center;
+    color: #1f2937;
+    margin-bottom: 10px;
+}
+
+.login-form label {
+    font-weight: 600;
+    color: #1f2937;
+    margin-bottom: 4px;
+    display: block;
+}
+
+.login-form input[type="email"],
+.login-form input[type="password"] {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 0.5rem;
+    border: 1px solid #d1d5db;
+    font-size: 16px;
+    background-color: #f9fafb;
+}
+
+.login-form .error-message {
+    color: red;
+    font-size: 14px;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+}
+
+.boton-login {
+    background-color: #0b0a61;
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    font-size: 18px;
+    padding: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.boton-login:hover {
+    background-color: #0e0c8a;
+}

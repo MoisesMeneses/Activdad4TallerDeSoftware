@@ -17,7 +17,7 @@ class CursoEstudianteController extends Controller
         $estudiantes = $curso->estudiantes()
             ->orderBy('apell_paterno')
             ->orderBy('apell_materno')
-            ->orderBy('nombre')
+            ->orderBy('nombres')
             ->get();
         $cursos = Curso::all();
         return view('estudiantes.main', compact('curso', 'estudiantes', 'cursos'));	
