@@ -11,15 +11,15 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('curso_materia_horarios', function (Blueprint $table) {
+        Schema::create('asignacion_curso_materia', function (Blueprint $table) {
             $table->id();
             $table->foreignId('curso_id')->constrained();
             $table->foreignId('materia_id')->constrained();
-            $table->unsignedTinyInteger('dia_semana')->nullable();
-            $table->time('hora_inicio')->nullable();
-            $table->time('hora_fin')->nullable();
+            //$table->unsignedTinyInteger('dia_semana')->nullable();
+            //$table->time('hora_inicio')->nullable();
+            //$table->time('hora_fin')->nullable();
             // curso_id y materia_id deben ser únicos juntos
-            $table->unique(['curso_id', 'materia_id'], 'curso_materia_horario_unique');
+            //$table->unique(['curso_id', 'materia_id'], 'curso_materia_horario_unique');
             $table->timestamps();
         });
     }
@@ -29,6 +29,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('curso_materia_horario');
+        Schema::dropIfExists('asignacion_curso_materia');
     }
 };

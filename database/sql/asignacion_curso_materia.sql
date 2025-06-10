@@ -1,4 +1,4 @@
-INSERT INTO `curso_materia_horarios` (`curso_id`, `materia_id`) VALUES
+INSERT INTO `asignacion_curso_materia` (`curso_id`, `materia_id`) VALUES
 	(1, 1),
 	(2, 1),
 	(3, 1),

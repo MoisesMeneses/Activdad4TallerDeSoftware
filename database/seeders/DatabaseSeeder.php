@@ -25,7 +25,7 @@ class DatabaseSeeder extends Seeder
             PersonalSeeder::class,
             RoleSeeder::class,
             UserSeeder::class,
-            CursoMateriaHorarioSeeder::class,
+            AsignacionCursoMateriaSeeder::class,
         ]);
     }
 }
