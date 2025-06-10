@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreEstudianteRequest;
+use App\Http\Requests\UpdateEstudianteRequest;
 use App\Models\Curso;
 use App\Models\Estudiante;
 use Illuminate\Http\Request;
@@ -62,9 +63,11 @@ class CursoEstudianteController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Curso $curso, Estudiante $estudiante)
+    public function update(UpdateEstudianteRequest $request, Curso $curso, Estudiante $estudiante)
     {
-        //
+        $estudiante->update($request->validated());
+        return redirect()->route('curso.estudiantes.index', $curso)
+            ->with('success', 'Estudiante actualizado correctamente.');
     }
 
     /**

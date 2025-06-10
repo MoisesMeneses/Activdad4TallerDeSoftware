@@ -11,7 +11,7 @@ class UpdateEstudianteRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -22,7 +22,12 @@ class UpdateEstudianteRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'ci' => 'required|string|max:20|unique:estudiantes,ci',
+            'nombres' => 'required|string|max:100',
+            'apell_paterno' => 'string|max:50|nullable',
+            'apell_materno' => 'string|max:50|nullable',
+            'nombre_tutor' => 'required|string|max:100|nullable',
+            'telefono_tutor' => 'required|string|max:20|nullable',
         ];
     }
 }
