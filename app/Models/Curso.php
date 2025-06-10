@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 
 class Curso extends Model
 {
@@ -24,6 +25,7 @@ class Curso extends Model
 
     protected $hidden = [
         'grado',
+        'pivot',
     ];
 
     // El grado es un numero entero entre 1 y 6
@@ -53,10 +55,9 @@ class Curso extends Model
     }
 
     // Horarios del curso
-
-    public function horarios()
+    public function asignaturas(): HasMany
     {
-        return $this->hasMany(pivot\AsignacionCursoMateria::class, 'curso_id');
+        return $this->hasMany(pivot\AsignacionCursoMateria::class);
     }
 
 }

@@ -15,6 +15,11 @@ class Materia extends Model
         'carga_horaria',
     ];
 
+    protected $hidden = [
+        'created_at',
+        'updated_at',
+        'pivot',
+    ];
     // sin timestamps
     public $timestamps = false;
 
@@ -25,8 +30,9 @@ class Materia extends Model
             ->using(pivot\AsignacionCursoMateria::class);
     }
 
-    public function horarios(): HasMany
+    public function horarios(): BelongsToMany
     {
-        return $this->hasMany(pivot\AsignacionCursoMateria::class);
+        return $this->belongsToMany(Horario::class, 'asignacion_curso_materia', 'materia_id', 'asignatura_id')
+            ->using(pivot\AsignacionCursoMateria::class);
     }
 }
