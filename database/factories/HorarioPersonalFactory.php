@@ -18,9 +18,9 @@ class HorarioPersonalFactory extends Factory
     public function definition(): array
     {
         return [
-            // Peronal ci, debe ser del Modelo Personal
+            // Personal ci, debe ser del Modelo Personal
             'personal_ci' => Personal::factory(),
-            'dia_semana' => $this->faker->numberBetween(0, 6), // 0: lunes, 1: martes, ..., 6: domingo
+            'dia_semana' => $this->faker->numberBetween(1, 7), // 1: lunes, 2: martes, ..., 7: domingo
             // La hora de inicio debe ir en intervalos de 30 minutos
             'hora_inicio' => $this->faker->time('H:i', '08:00'), // Hora de inicio entre 08:00 y 17:30
             'hora_fin' => $this->faker->time('H:i', '17:30'), // Hora de fin entre 08:30 y 18:00

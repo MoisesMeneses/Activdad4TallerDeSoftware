@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('horario_personal', function (Blueprint $table) {
             $table->id();
             $table->string('personal_ci', 20);
-            $table->unsignedTinyInteger('dia_semana'); // 0: lunes, 1: martes, ..., 6: domingo
+            $table->unsignedTinyInteger('dia_semana'); // 1: lunes, 2: martes, ..., 7: domingo
             $table->time('hora_inicio');
             $table->time('hora_fin');
             $table->boolean('libre')->default(false);
