@@ -21,12 +21,12 @@ class Materia extends Model
     // Relacion con cursos a traves de la tabla pivot CursoMateria
     public function cursos(): BelongsToMany
     {
-        return $this->belongsToMany(Curso::class, 'curso_materia_horarios')
-            ->using(pivot\CursoMateriaHorario::class);
+        return $this->belongsToMany(Curso::class, 'asignacion_curso_materia')
+            ->using(pivot\AsignacionCursoMateria::class);
     }
 
     public function horarios(): HasMany
     {
-        return $this->hasMany(pivot\CursoMateriaHorario::class);
+        return $this->hasMany(pivot\AsignacionCursoMateria::class);
     }
 }

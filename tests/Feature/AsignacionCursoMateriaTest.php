@@ -2,11 +2,10 @@
 
 use App\Models\Curso;
 use App\Models\Materia;
-use Database\Seeders\CursoMateriaHorarioSeeder;
+use Database\Seeders\AsignacionCursoMateriaSeeder;
 use Database\Seeders\CursoSeeder;
 use Database\Seeders\MateriaSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use function PHPUnit\Framework\assertInstanceOf;
 
 uses(RefreshDatabase::class);
 
@@ -15,7 +14,7 @@ describe('Curso-Materia', function () {
     beforeEach(function () {
         $this->seed(CursoSeeder::class);
         $this->seed(MateriaSeeder::class);
-        $this->seed(CursoMateriaHorarioSeeder::class);
+        $this->seed(AsignacionCursoMateriaSeeder::class);
     });
 
     test('Curso tiene muchas materias', function () {
