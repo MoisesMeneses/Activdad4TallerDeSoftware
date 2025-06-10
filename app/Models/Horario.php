@@ -16,7 +16,22 @@ class Horario extends Model
     ];
 
     protected $appends = [
+        'dia',
     ];
+
+    public function getDiaAttribute()
+    {
+        $dias = [
+            1 => 'Lunes',
+            2 => 'Martes',
+            3 => 'Miércoles',
+            4 => 'Jueves',
+            5 => 'Viernes',
+            6 => 'Sábado',
+            7 => 'Domingo',
+        ];
+        return $dias[$this->dia_semana] ?? 'Desconocido';
+    }
 
     // Relacion con la materia a traves de Horario->AsignacionCursoMateria->materia
 }
