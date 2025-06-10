@@ -27,6 +27,7 @@ class DatabaseSeeder extends Seeder
             UserSeeder::class,
             AsignacionCursoMateriaSeeder::class,
             NotaSeeder::class,
+            HorarioSeeder::class,
         ]);
     }
 }
