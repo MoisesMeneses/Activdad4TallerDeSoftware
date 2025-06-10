@@ -59,7 +59,7 @@
             <x-nav-link :href="route('vernotas')" :active="request()->routeIs('vernotas')">
                 {{ __('Ver Notas') }}
             </x-nav-link>
-            <x-nav-link :href="route('horarios')" :active="request()->routeIs('horarios')">
+            <x-nav-link :href="route('curso.horario.lista_cursos')" :active="request()->routeIs('curso.horario.*')">
                 {{ __('Horarios') }}
             </x-nav-link>
             <x-nav-link :href="route('atrasos_estudiantes')" :active="request()->routeIs('atrasos_estudiantes')">

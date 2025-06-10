@@ -1,8 +1,10 @@
 <?php
 
 use App\Http\Controllers\CursoEstudianteController;
+use App\Http\Controllers\CursoHorarioController;
 use App\Http\Controllers\EstudianteController;
 use App\Http\Controllers\DocenteController;
+use App\Http\Controllers\HorarioController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -57,10 +59,10 @@ Route::middleware(['auth', 'role:admin'])->prefix('/admin')->group(function () {
         return view('vernotas');
     })->middleware(['auth', 'verified'])->name('vernotas');
 
-    Route::get('/horarios', function () {
-        return view('horarios');
-    })->middleware(['auth', 'verified'])->name('horarios');
-
+    // Ruta para los horarios
+    Route::resource('curso.horario',CursoHorarioController::class); 
+    Route::get('/horarios', [CursoHorarioController::class, 'cursos'])->name('curso.horario.lista_cursos');
+    
     Route::get('/atrasos_estudiantes', function () {
         return view('atrasos_estudiantes');
     })->middleware(['auth', 'verified'])->name('atrasos_estudiantes');
