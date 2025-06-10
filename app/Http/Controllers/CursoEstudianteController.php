@@ -56,7 +56,7 @@ class CursoEstudianteController extends Controller
      */
     public function edit(Curso $curso, Estudiante $estudiante)
     {
-        //
+        return view('estudiantes.edit', compact('curso', 'estudiante'));
     }
 
     /**
