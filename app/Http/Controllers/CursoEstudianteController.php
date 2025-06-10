@@ -49,7 +49,7 @@ class CursoEstudianteController extends Controller
      */
     public function show(Curso $curso, Estudiante $estudiante)
     {
-        //
+        return view('estudiantes.show', compact('curso', 'estudiante'));    
     }
 
     /**
@@ -75,6 +75,8 @@ class CursoEstudianteController extends Controller
      */
     public function destroy(Curso $curso, Estudiante $estudiante)
     {
-        //
+        $estudiante->delete();
+        return redirect()->route('curso.estudiantes.index', $curso)
+            ->with('success', 'Estudiante eliminado correctamente.');
     }
 }
