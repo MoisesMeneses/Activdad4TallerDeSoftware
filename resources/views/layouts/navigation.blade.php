@@ -47,7 +47,7 @@
             <x-nav-link :href="route('usuarios')" :active="request()->routeIs('usuarios')">
                 {{ __('Usuarios') }}
             </x-nav-link>
-            <x-nav-link :href="route('docentes')" :active="request()->routeIs('docentes')">
+           <x-nav-link :href="route('docentes.index')" :active="request()->routeIs('docentes.*')">
                 {{ __('Docentes') }}
             </x-nav-link>
             <x-nav-link :href="route('curso.estudiantes.index',1)" :active="request()->routeIs('curso.estudiantes.*')">
