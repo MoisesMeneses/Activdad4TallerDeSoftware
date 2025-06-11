@@ -23,30 +23,7 @@
         <!-- User Info & Dropdown -->
         <div class="border-t pt-4">
             <div class="text-gray-800 font-semibold">{{ Auth::user()->nombre_completo }}</div>
-            <div class="text-green-800 text-sm font-bold">{{ Auth::user()->rol }}</div>
-
-            <x-dropdown align="right" width="48" class="mt-2">
-                <x-slot name="trigger">
-                    <button class="text-sm text-gray-600 hover:text-gray-800 mt-2">
-                        {{ __('Opciones') }}
-                    </button>
-                </x-slot>
-
-                <x-slot name="content">
-                    <x-dropdown-link :href="route('profile.edit')">
-                        {{ __('Perfil') }}
-                    </x-dropdown-link>
-
-                    <!-- Logout -->
-                    <form method="POST" action="{{ route('logout') }}">
-                        @csrf
-                        <x-dropdown-link :href="route('logout')"
-                            onclick="event.preventDefault(); this.closest('form').submit();">
-                            {{ __('Cerrar sesión') }}
-                        </x-dropdown-link>
-                    </form>
-                </x-slot>
-            </x-dropdown>
+            <div class="text-green-800 text-sm font-bold">{{ Auth::user()->rol }}</div>    
         </div>
         <nav class="flex flex-col space-y-2 mt-4">
             <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
