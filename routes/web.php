@@ -48,8 +48,6 @@ Route::middleware(['auth', 'role:admin'])->prefix('/admin')->group(function () {
     Route::resource('docentes', DocenteController::class)->parameter('docentes', 'ci');
     
     // Ruta de estudiantes relacionado con curso
-    Route::resource('curso.estudiantes', CursoEstudianteController::class)
-        ->parameter('estudiantes','estudiante');
 
     Route::get('/inventario', function () {
         return view('inventario');
@@ -76,8 +74,7 @@ Route::middleware(['auth', 'role:director'])->prefix('/director')->group(functio
 });
 
 // Rutas para docentes
-Route::middleware(['auth', 'role:docente'])->prefix('/docente')->group(function () {
-    Route::get('/health', function () {
-        return 'Ruta de salud del docente';
-    })->name('docente.health');
+Route::middleware(['auth', 'role:docente|admin'])->prefix('/dashboard')->group(function () {
+    Route::resource('curso.estudiantes', CursoEstudianteController::class)
+        ->parameter('estudiantes','estudiante');
 });
