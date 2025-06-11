@@ -26,32 +26,60 @@
             <div class="text-green-600 text-sm font-bold">{{ Auth::user()->rol }}</div>    
         </div>
         <nav class="flex flex-col space-y-2 mt-4">
-            <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
+            <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')" icon="icon-[mdi--home]">
                 {{ __('Inicio') }}
             </x-nav-link>
-            <!-- Puedes agregar más enlaces aquí -->
-            <x-nav-link :href="route('usuarios')" :active="request()->routeIs('usuarios')">
-                <span class="icon-[mdi--user]"></span>
+            
+            @role('admin')
+            <x-nav-link :href="route('usuarios')" :active="request()->routeIs('usuarios')"
+                icon="icon-[mdi--account-multiple]">
                 {{ __('Usuarios') }}
             </x-nav-link>
-           <x-nav-link :href="route('docentes.index')" :active="request()->routeIs('docentes.*')">
+            @endrole
+
+            @role("admin")
+           <x-nav-link :href="route('docentes.index')" :active="request()->routeIs('docentes.*')"
+            icon="icon-[mdi--teacher]">
                 {{ __('Docentes') }}
             </x-nav-link>
-            <x-nav-link :href="route('curso.estudiantes.index',1)" :active="request()->routeIs('curso.estudiantes.*')">
+            @endrole
+
+            @role("admin|docente")
+            <x-nav-link :href="route('curso.estudiantes.index',1)" :active="request()->routeIs('curso.estudiantes.*')"
+                icon="icon-[mdi--human-child]">
                 {{ __('Estudiantes') }}
             </x-nav-link>
-            <x-nav-link :href="route('inventario')" :active="request()->routeIs('inventario')">
+            @endrole
+
+            @role('director|secretaria')
+            <x-nav-link :href="route('inventario')" :active="request()->routeIs('inventario')"
+                icon="mdi--tool">
                 {{ __('Inventario') }}
             </x-nav-link>
-            <x-nav-link :href="route('vernotas')" :active="request()->routeIs('vernotas')">
+            @endrole
+
+            @role('admin|docente')
+            <x-nav-link :href="route('vernotas')" :active="request()->routeIs('vernotas')"
+                icon="icon-[mdi--note-multiple]">
                 {{ __('Ver Notas') }}
             </x-nav-link>
-            <x-nav-link :href="route('curso.horario.lista_cursos')" :active="request()->routeIs('curso.horario.*')">
+            @endrole
+
+            @role('admin|secretaria|director')
+            <x-nav-link :href="route('curso.horario.lista_cursos')" :active="request()->routeIs('curso.horario.*')"
+                icon="icon-[mdi--invoice-schedule]">
+    
                 {{ __('Horarios') }}
             </x-nav-link>
-            <x-nav-link :href="route('atrasos_estudiantes')" :active="request()->routeIs('atrasos_estudiantes')">
+            @endrole
+
+            @role('director|secretaria|admin')
+            <x-nav-link :href="route('atrasos_estudiantes')" :active="request()->routeIs('atrasos_estudiantes')"
+                icon="icon-[mdi--clock-alert]">
                 {{ __('Atrasos Estudiantes') }}
             </x-nav-link>
+            @endrole
+
         </nav>
     </div>
 
