@@ -1,10 +1,19 @@
 <div class="flex h-screen bg-gray-100">
     <!-- Sidebar -->
-    <div class="w-64 bg-white border-r border-gray-200 p-4">
+    <div class="w-64 bg-blue-950 border-r border-gray-200">
         <!-- Logo -->
-        <div class="flex items-center justify-center mb-6">
-            <a href="{{ route('dashboard') }}">
-                <x-application-logo class="h-10 w-auto fill-current text-gray-800" />
+        <div class="flex items-center justify-start h-14">
+            <a href="{{ route('dashboard') }}" class="flex items-center space-x-2">
+                <x-application-logo class=" w-auto  fill-current text-gray-800" />
+                <div class="text-white flex-1 text-left">
+                    <!-- Nombre del colegio en 2 lineas-->
+                    <h1 class="text-white text-lg font-bold">
+                        Colegio
+                    </h1>
+                    <h2 class="text-white text-sm font-semibold">
+                        "31 de Octubre C"
+                    </h2>
+                </div>
             </a>
         </div>
 
@@ -12,7 +21,7 @@
         
 
         <!-- User Info & Dropdown -->
-        <div class="mt-10 border-t pt-4">
+        <div class="border-t pt-4">
             <div class="text-gray-800 font-semibold">{{ Auth::user()->nombre_completo }}</div>
             <div class="text-green-800 text-sm font-bold">{{ Auth::user()->rol }}</div>
 
