@@ -4,6 +4,7 @@ use App\Http\Controllers\CursoEstudianteController;
 use App\Http\Controllers\CursoHorarioController;
 use App\Http\Controllers\EstudianteController;
 use App\Http\Controllers\DocenteController;
+use App\Http\Controllers\UsuarioController;
 use App\Http\Controllers\HorarioController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -44,6 +45,8 @@ Route::middleware(['auth', 'role:admin'])->prefix('/admin')->group(function () {
     Route::get('/usuarios', function () {
         return view('usuarios');
     })->middleware(['auth', 'verified'])->name('usuarios');
+
+    Route::resource('usuarios', UsuarioController::class)->parameters(['usuarios' => 'usuario']);
     
     Route::resource('docentes', DocenteController::class)->parameter('docentes', 'ci');
     

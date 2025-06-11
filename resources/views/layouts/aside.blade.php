@@ -30,8 +30,8 @@
                 {{ __('Inicio') }}
             </x-nav-link>
             <!-- Puedes agregar más enlaces aquí -->
-            <x-nav-link :href="route('usuarios')" :active="request()->routeIs('usuarios')">
-                <span class="icon-[mdi--user]"></span>
+            <x-nav-link :href="route('usuarios.index')" :active="request()->routeIs('usuarios.*')">
+                <span class="icon-[mdi--user] mr-2"></span>
                 {{ __('Usuarios') }}
             </x-nav-link>
            <x-nav-link :href="route('docentes.index')" :active="request()->routeIs('docentes.*')">
