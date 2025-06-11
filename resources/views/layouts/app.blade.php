@@ -14,19 +14,15 @@
     <!-- Scripts -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="font-sans antialiased bg-gray-100">
-    <div class="min-h-screen">
-        <!-- Barra lateral y contenido en flex -->
-        <div class="flex">
-            @include('layouts.aside') <!-- Tu sidebar -->
-
-            <div class="flex-1">
-                @include('layouts.header', ['header' => $header ?? null])
-                <!-- Contenido principal -->
-                <main class="">
-                    {{ $slot }}
-                </main>
-            </div>
+<body class="font-sans antialiased bg-gray-100 h-screen">
+    <div class="flex">
+        @include('layouts.aside')
+        <div class="flex-1 flex flex-col h-screen">
+            @include('layouts.header', ['header' => $header ?? null])
+            <!-- Contenido principal -->
+            <main class="flex-1 overflow-y-auto">
+                {{ $slot }}
+            </main>
         </div>
     </div>
 </body>
