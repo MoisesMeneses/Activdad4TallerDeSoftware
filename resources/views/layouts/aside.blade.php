@@ -1,6 +1,6 @@
-<div class="flex h-screen bg-gray-100">
+<div class="flex h-screen bg-gray-100 ">
     <!-- Sidebar -->
-    <div class="w-64 bg-blue-950 border-r border-gray-200">
+    <div class="md:min-w-52  bg-blue-950 border-r border-gray-200">
         <!-- Logo -->
         <div class="flex items-center justify-start h-14">
             <a href="{{ route('dashboard') }}" class="flex items-center space-x-2">

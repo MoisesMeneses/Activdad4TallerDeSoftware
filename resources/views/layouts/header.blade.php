@@ -12,10 +12,10 @@
                 @endif
             </div>
         </div>
-        <div class="">
+        <div class="pr-4">
             <x-dropdown align="right" width="48" class="mt-2">
                 <x-slot name="trigger">
-                    <button class="text-sm text-gray-50 hover:text-gray-200 hover:bg-gray-600 py-2">
+                    <button class="text-sm text-gray-50 hover:text-gray-200 hover:bg-gray-600 py-2 font-bold">
                         {{ __('Perfil') }}
                     </button>
                 </x-slot>
