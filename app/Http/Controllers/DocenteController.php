@@ -76,9 +76,10 @@ class DocenteController extends Controller
     /**
      * Eliminar un docente.
      */
-   public function destroy(Personal $docente)
+   public function destroy($docente)
     {
-    $docente->delete();
-    return redirect()->route('docentes.index')->with('success', 'Docente eliminado correctamente.');
+        $docente = Personal::where('ci', $docente)->firstOrFail();
+        $docente->delete();
+        return redirect()->route('docentes.index')->with('success', 'Docente eliminado correctamente.');
     }
 }
