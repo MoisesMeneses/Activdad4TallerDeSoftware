@@ -70,14 +70,7 @@ class User extends Authenticatable
     // Obtener el rol del usuario
     public function getRolAttribute(): string
     {
-        $rol = $this->getRoleNames()->first();
-        $alias = [
-            'admin' => 'Administrador(a)',
-            'director' => 'Director(a)',
-            'docente' => 'Docente',
-        ];
-        return $alias[$rol] ?? null;
-
+        return $this->getRoleNames()->first() ?? 'Docente';
     }
 
 }

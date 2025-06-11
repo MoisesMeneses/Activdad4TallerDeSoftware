@@ -32,6 +32,7 @@
                             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nombre</th>
                             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Paterno</th>
                             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Materno</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Cargo</th>
                             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Acciones</th>
                         </tr>
                     </thead>
@@ -42,6 +43,7 @@
                                 <td class="px-6 py-4 whitespace-nowrap">{{ $docente->nombres }}</td>
                                 <td class="px-6 py-4 whitespace-nowrap">{{ $docente->apell_paterno }}</td>
                                 <td class="px-6 py-4 whitespace-nowrap">{{ $docente->apell_materno }}</td>
+                                <td class="px-6 py-4 whitespace-nowrap">{{ $docente->rol }}</td>
                                 <td class="px-6 py-4 whitespace-nowrap">
                                     <div class="flex space-x-2">
                                         <a href="{{ route('docentes.edit', $docente->ci) }}" class="text-yellow-600 hover:text-yellow-900">Editar</a>

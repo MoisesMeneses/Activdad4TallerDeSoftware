@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Personal extends Model
 {
@@ -32,20 +33,39 @@ class Personal extends Model
     // Relacion con roles con spatie/laravel-permission
     public function roles(): BelongsToMany
     {
-        return $this->belongsToMany(\Spatie\Permission\Models\Role::class);
+        return $this->belongsToMany(
+            \Spatie\Permission\Models\Role::class,
+            'model_has_roles',
+            'model_id',
+            'role_id',
+        );
     }
 
-    // Recuperar el rol admin -> Administrador, docente -> Docente, etc.
-    public function getRolAttribute()
+    // Recuperar el usuario asociado al personal
+    public function usuario(): HasOne
     {
-        $roles_nombres = [
-            'admin' => 'Administrador',
-            'director' => 'Director(a)',
-            'docente' => 'Docente',
-            'secretaria' => 'Secretaria(o)',
-        ];
-        $rol = $this->roles->first();
+        return $this->hasOne(User::class, 'personal_ci', 'ci');
+    }
 
-        return $roles_nombres[$rol->name] ?? "Docente";
+    // Obtener el rol del personal
+    public function getRolAttribute(): string
+    {
+        $roles_nombre = [
+            'admin' => 'Administrador',
+            'docente' => 'Docente',
+            'director' => 'Director',
+            'secretaria' => 'Secretaria(o)',
+            'regente' => 'Regente',
+        ];
+        // Si no tiene usuario, retornar 'Sin rol'
+        if (!$this->usuario) {
+            return 'Docente';
+        }
+        // Si tiene usuario, retornar el primer rol asociado
+        $roles = $this->usuario->roles;
+        if ($roles->isEmpty()) {
+            return 'Docentes';
+        }
+        return $roles_nombre[$roles->first()->name] ?? $roles->first()->name;
     }
 }
