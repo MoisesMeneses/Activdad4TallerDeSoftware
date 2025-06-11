@@ -5,6 +5,7 @@ use App\Http\Controllers\CursoHorarioController;
 use App\Http\Controllers\EstudianteController;
 use App\Http\Controllers\DocenteController;
 use App\Http\Controllers\UsuarioController;
+use App\Http\Controllers\AsistenciaEstudianteController;
 use App\Http\Controllers\HorarioController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -46,6 +47,10 @@ Route::middleware(['auth'])->prefix('/admin')->group(function () {
         return view('usuarios');
     })->middleware(['auth', 'verified'])->name('usuarios');
 
+    Route::resource('asistencia_estudiantes', AsistenciaEstudianteController::class)->parameters([
+    'asistencia_estudiantes' => 'asistencia_estudiante'
+    ]);
+
     Route::resource('usuarios', UsuarioController::class)->parameters(['usuarios' => 'usuario']);
     
     Route::resource('docentes', DocenteController::class)->parameter('docentes', 'ci');
@@ -63,10 +68,6 @@ Route::middleware(['auth'])->prefix('/admin')->group(function () {
     // Ruta para los horarios
     Route::resource('curso.horario',CursoHorarioController::class); 
     Route::get('/horarios', [CursoHorarioController::class, 'cursos'])->name('curso.horario.lista_cursos');
-    
-    Route::get('/atrasos_estudiantes', function () {
-        return view('atrasos_estudiantes');
-    })->middleware(['auth', 'verified'])->name('atrasos_estudiantes');
 });
 
 // Rutas para directores

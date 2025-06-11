@@ -74,7 +74,7 @@
             @endrole
 
             @role('director|secretaria|admin')
-            <x-nav-link :href="route('atrasos_estudiantes')" :active="request()->routeIs('atrasos_estudiantes')"
+            <x-nav-link :href="route('asistencia_estudiantes.index')" :active="request()->routeIs('asistencia_estudiantes.*')"
                 icon="icon-[mdi--clock-alert]">
                 {{ __('Atrasos Estudiantes') }}
             </x-nav-link>
