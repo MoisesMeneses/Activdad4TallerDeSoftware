@@ -30,6 +30,7 @@
                 {{ __('Inicio') }}
             </x-nav-link>
             <!-- Puedes agregar más enlaces aquí -->
+            @role('admin|director')
             <x-nav-link :href="route('usuarios.index')" :active="request()->routeIs('usuarios.*')">
                 <span class="icon-[mdi--user] mr-2"></span>
                 {{ __('Usuarios') }}
