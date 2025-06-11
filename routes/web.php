@@ -36,7 +36,7 @@ Route::middleware('auth')->group(function () {
 require __DIR__.'/auth.php';
 
 // Rutas para administradores
-Route::middleware(['auth', 'role:admin'])->prefix('/admin')->group(function () {
+Route::middleware(['auth'])->prefix('/admin')->group(function () {
     Route::get('/health', function () {
         return 'Ruta de salud del admin';
     })->name('admin.health');
