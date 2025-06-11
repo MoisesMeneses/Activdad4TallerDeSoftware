@@ -18,7 +18,7 @@
     <div class="min-h-screen">
         <!-- Barra lateral y contenido en flex -->
         <div class="flex">
-            @include('layouts.navigation') <!-- Tu sidebar -->
+            @include('layouts.aside') <!-- Tu sidebar -->
 
             <div class="flex-1">
                 @include('layouts.header', ['header' => $header ?? null])
