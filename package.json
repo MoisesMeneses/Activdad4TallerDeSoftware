@@ -6,6 +6,8 @@
         "build": "vite build"
     },
     "devDependencies": {
+        "@iconify/json": "^2.2.347",
+        "@iconify/tailwind": "^1.2.0",
         "@tailwindcss/forms": "^0.5.2",
         "alpinejs": "^3.4.2",
         "autoprefixer": "^10.4.2",

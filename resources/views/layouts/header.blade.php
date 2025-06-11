@@ -1,6 +1,9 @@
 <header class="bg-white shadow">
     <div class="mx-auto h-14 flex items-center bg-blue-950 justify-between">
-        <div>
+        <div class="flex items-center space-x-2 pl-4">
+            <div class="text-white">
+                <span class="icon-[mdi--menu] cursor-pointer"></span>
+            </div>
             <div class="text-gray-50 font-semibold text-xl  leading-tight">
                 @if (isset($header))
                     {{ $header }}
