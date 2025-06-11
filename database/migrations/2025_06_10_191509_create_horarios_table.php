@@ -19,7 +19,9 @@ return new class extends Migration
             $table->unsignedTinyInteger('dia_semana')->nullable();
             $table->time('hora_inicio')->nullable();
             $table->time('hora_fin')->nullable();
-            $table->string('aula', 50)->nullable();
+            $table->foreignId('ambiente_id')
+                ->constrained('ambientes')
+                ->onUpdate('cascade');
             $table->timestamps();
         });
     }
