@@ -2,9 +2,9 @@
     <div class="mx-auto h-14 flex items-center bg-blue-950 justify-between">
         <div class="flex items-center space-x-2 pl-4">
             <div class="text-white">
-                <span class="icon-[mdi--menu] cursor-pointer"></span>
+                <span class="icon-[mdi--menu] cursor-pointer text-xl"></span>
             </div>
-            <div class="text-gray-50 font-semibold text-xl  leading-tight">
+            <div class="text-gray-50 font-semibold text-xl  leading-tight pb-1">
                 @if (isset($header))
                     {{ $header }}
                 @else
@@ -18,8 +18,11 @@
         <div class="pr-4">
             <x-dropdown align="right" width="48" class="mt-2">
                 <x-slot name="trigger">
-                    <button class="text-sm text-gray-50 hover:text-gray-200 hover:bg-gray-600 py-2 font-bold">
-                        {{ __('Perfil') }}
+                    <button class="text-sm text-gray-50 hover:text-gray-200 hover:bg-gray-600 py-2 font-bold items-center flex space-x-2">
+                        <span class="icon-[mdi--account] text-lg"></span>
+                        <span>
+                            {{ __('Perfil') }}
+                        </span>
                     </button>
                 </x-slot>
 
