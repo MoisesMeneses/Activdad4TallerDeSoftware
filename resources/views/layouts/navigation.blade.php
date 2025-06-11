@@ -78,7 +78,7 @@
     </div>
 
     <!-- Contenido principal -->
-    <div class="flex-1 p-1">
+    <div class="">
         @yield('content')
     </div>
 </div>
