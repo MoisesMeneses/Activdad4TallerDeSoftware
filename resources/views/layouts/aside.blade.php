@@ -21,9 +21,9 @@
         
 
         <!-- User Info & Dropdown -->
-        <div class="border-t pt-4">
-            <div class="text-gray-800 font-semibold">{{ Auth::user()->nombre_completo }}</div>
-            <div class="text-green-800 text-sm font-bold">{{ Auth::user()->rol }}</div>    
+        <div class="border-t py-4  border-b">
+            <div class="text-gray-50 font-semibold">{{ Auth::user()->nombre_completo }}</div>
+            <div class="text-green-600 text-sm font-bold">{{ Auth::user()->rol }}</div>    
         </div>
         <nav class="flex flex-col space-y-2 mt-4">
             <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
