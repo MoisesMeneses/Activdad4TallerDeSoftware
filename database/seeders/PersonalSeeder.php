@@ -54,5 +54,29 @@ class PersonalSeeder extends Seeder
             'apell_materno' => '',
             'carga_horaria' => 0,
         ]);
+        // Creamos un personal Regente
+        Personal::create([
+            'ci'=> '00000004',
+            'nombres' => 'Regente',
+            'apell_paterno' => 'Test',
+            'apell_materno' => '',
+            'carga_horaria' => 0,
+        ]);
+        // Creamos un personal Docente computacion
+        Personal::create([
+            'ci'=> '00000005',
+            'nombres' => 'Docente Computacion',
+            'apell_paterno' => 'Test',
+            'apell_materno' => '',
+            'carga_horaria' => 0,
+        ]);
+         // Creamos un personal Trabajador Social
+        Personal::create([
+            'ci'=> '00000006',
+            'nombres' => 'Trabajador Social',
+            'apell_paterno' => 'Test',
+            'apell_materno' => '',
+            'carga_horaria' => 0,
+        ]);
     }
 }
