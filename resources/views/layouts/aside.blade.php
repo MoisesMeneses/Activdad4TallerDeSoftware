@@ -37,14 +37,14 @@
             </x-nav-link>
             @endrole
 
-            @role("admin")
+            @role("admin|director|secretaria")
            <x-nav-link :href="route('docentes.index')" :active="request()->routeIs('docentes.*')"
             icon="icon-[mdi--teacher]">
                 {{ __('Docentes') }}
             </x-nav-link>
             @endrole
 
-            @role("admin|docente")
+            @role("admin|director|regente|trabajador social")
             <x-nav-link :href="route('curso.estudiantes.index',1)" :active="request()->routeIs('curso.estudiantes.*')"
                 icon="icon-[mdi--human-child]">
                 {{ __('Estudiantes') }}
@@ -58,14 +58,14 @@
             </x-nav-link>
             @endrole
 
-            @role('admin|docente')
+            @role('admin|docente|director|trabajador social')
             <x-nav-link :href="route('vernotas')" :active="request()->routeIs('vernotas')"
                 icon="icon-[mdi--note-multiple]">
                 {{ __('Ver Notas') }}
             </x-nav-link>
             @endrole
 
-            @role('admin|secretaria|director')
+            @role('admin|secretaria|director|docente computacion|docente')
             <x-nav-link :href="route('curso.horario.lista_cursos')" :active="request()->routeIs('curso.horario.*')"
                 icon="icon-[mdi--invoice-schedule]">
     
@@ -73,7 +73,7 @@
             </x-nav-link>
             @endrole
 
-            @role('director|secretaria|admin')
+            @role('director|admin|regente|trabajador social')
             <x-nav-link :href="route('asistencia_estudiantes.index')" :active="request()->routeIs('asistencia_estudiantes.*')"
                 icon="icon-[mdi--clock-alert]">
                 {{ __('Atrasos Estudiantes') }}
