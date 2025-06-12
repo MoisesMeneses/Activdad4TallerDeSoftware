@@ -21,7 +21,8 @@ class HorarioFactory extends Factory
             'dia_semana' => $this->faker->numberBetween(1, 7),
             'hora_inicio' => $this->faker->time(),
             'hora_fin' => $this->faker->time(),
-            'ambiente_id' => \App\Models\Ambiente::factory()->create()->id, // Asumiendo que Aula es un modelo relacionado
+            // Asignar un ambiente aleatorio existente
+            'ambiente_id' => \App\Models\Ambiente::inRandomOrder()->first()->id, // Asumiendo que Aula es un modelo relacionado
         ];
     }
 }
