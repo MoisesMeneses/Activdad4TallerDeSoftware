@@ -16,4 +16,10 @@ class Inventario extends Model
         'descripcion',
         'ambiente_id',
     ];
+
+    // Relacion con Ambiente
+    public function ambiente()
+    {
+        return $this->belongsTo(Ambiente::class);
+    }
 }
