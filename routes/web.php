@@ -6,6 +6,7 @@ use App\Http\Controllers\CursoHorarioController;
 use App\Http\Controllers\CursoInventarioController;
 use App\Http\Controllers\EstudianteController;
 use App\Http\Controllers\DocenteController;
+use App\Http\Controllers\AsistenciaDocenteController;
 use App\Http\Controllers\UsuarioController;
 use App\Http\Controllers\AsistenciaEstudianteController;
 use App\Http\Controllers\HorarioController;
@@ -58,6 +59,9 @@ Route::middleware(['auth'])->prefix('/admin')->group(function () {
     Route::resource('usuarios', UsuarioController::class)->parameters(['usuarios' => 'usuario']);
     
     Route::resource('docentes', DocenteController::class)->parameter('docentes', 'ci');
+
+    Route::get('/admin/docentes/{ci}/asistencias', [AsistenciaDocenteController::class, 'index'])
+    ->name('docentes.asistencias');
     
 
     Route::get('/vernotas', function () {

@@ -46,6 +46,7 @@
                                 <td class="px-6 py-4 whitespace-nowrap">{{ $docente->rol }}</td>
                                 <td class="px-6 py-4 whitespace-nowrap">
                                     <div class="flex space-x-2">
+                                        <a href="{{ route('docentes.asistencias', $docente->ci) }}" class="text-blue-600 hover:underline mr-3">Ver asistencia</a>
                                         <a href="{{ route('docentes.edit', $docente->ci) }}" class="text-yellow-600 hover:text-yellow-900">Editar</a>
                                         <form action="{{ route('docentes.destroy', $docente->ci) }}" method="POST" onsubmit="return confirm('¿Estás seguro de eliminar este docente?');">
                                             @csrf
