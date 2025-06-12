@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('apell_materno', 50)->nullable();
             $table->string('nombre_tutor', 100)->nullable();
             $table->string('telefono_tutor', 20)->nullable();
+            $table->integer('num_atrasos')->default(0); // Contador de atrasos por estudiante
             $table->unsignedBigInteger('curso_id');
             $table->timestamps();
 

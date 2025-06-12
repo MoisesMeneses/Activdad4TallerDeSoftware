@@ -21,7 +21,6 @@ return new class extends Migration
 
             $table->enum('estado', ['Presente', 'Falta', 'Atraso', 'Permiso'])->default('Presente'); // Estado de asistencia
             $table->boolean('uniforme')->default(true); // Si vino con uniforme o no
-
             $table->string('motivo')->nullable(); // Motivo (opcional)
             $table->string('observacion')->nullable(); // Observación (opcional)
 

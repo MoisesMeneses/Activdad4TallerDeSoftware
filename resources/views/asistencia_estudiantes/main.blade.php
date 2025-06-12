@@ -29,17 +29,22 @@
                     <th class="py-2 px-4 text-left">Hora Ingreso</th>
                     <th class="py-2 px-4 text-left">Uniforme</th>
                     <th class="py-2 px-4 text-left">Motivo</th>
-                    <th class="py-2 px-4 text-left">Obs.</th>
+                    <th class="py-2 px-4 text-left">Número de Atrasos</th>
+                    <th class="py-2 px-4 text-left">Acciones</th>
                 </tr>
             </thead>
             <tbody>
                 @foreach ($asistencias as $asistencia)
-                    <tr class="border-t">
-                        <td class="py-2 px-4">{{ $asistencia->estudiante->nombres }}</td>
+                    @php
+                        $num_atrasos = $asistencia->estudiante->num_atrasos; // Obtener número de atrasos
+                    @endphp
+                    <tr class="border-t {{ $num_atrasos >= 3 ? 'bg-red-500 text-white' : '' }}">
+                        <td class="py-2 px-4">{{ $asistencia->estudiante->nombres }} {{ $asistencia->estudiante->apell_paterno }}</td>
                         <td class="py-2 px-4">{{ $asistencia->fecha }}</td>
                         <td class="py-2 px-4">{{ $asistencia->hora_ingreso }}</td>
                         <td class="py-2 px-4">{{ $asistencia->uniforme ? 'Sí' : 'No' }}</td>
                         <td class="py-2 px-4">{{ $asistencia->motivo ?? '-' }}</td>
+                        <td class="py-2 px-4 font-bold">{{ $num_atrasos }}</td>
                         <td class="py-2 px-4">
                             <a href="{{ route('asistencia_estudiantes.edit', $asistencia->id) }}" class="text-yellow-600 hover:underline mr-3">Editar</a>
                             <form action="{{ route('asistencia_estudiantes.destroy', $asistencia->id) }}" method="POST" class="inline" onsubmit="return confirm('¿Eliminar este atraso?');">

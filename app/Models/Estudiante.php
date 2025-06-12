@@ -17,6 +17,7 @@ class Estudiante extends Model
         'apell_materno',
         'nombre_tutor',
         'telefono_tutor',
+        'num_atrasos',
         'curso_id',
     ];
     protected $hidden = [

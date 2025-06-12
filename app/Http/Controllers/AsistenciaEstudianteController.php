@@ -13,24 +13,24 @@ class AsistenciaEstudianteController extends Controller
     {
         $cursos = Curso::all();
         $cursoSeleccionado = $request->input('curso');
-        
+
+        // Obtener asistencias con el número de atrasos de cada estudiante
         $asistencias = AsistenciaEstudiante::with('estudiante')
             ->where('estado', 'Atraso')
             ->when($cursoSeleccionado, function ($query) use ($cursoSeleccionado) {
-                return $query->whereHas('estudiante', function ($q) use ($cursoSeleccionado) {
-                    $q->where('curso_id', $cursoSeleccionado);
-                });
-            })
-            ->get();
+            return $query->whereHas('estudiante', function ($q) use ($cursoSeleccionado) {
+                $q->where('curso_id', $cursoSeleccionado);
+            });
+        })
+        ->get();
 
         return view('asistencia_estudiantes.main', compact('asistencias', 'cursos', 'cursoSeleccionado'));
     }
 
     public function create()
     {
-        $cursos = Curso::all(); // Obtener todos los cursos
-        $estudiantes = Estudiante::all(); // Lista de estudiantes
-        return view('asistencia_estudiantes.create', compact('cursos', 'estudiantes'));
+        $cursos = Curso::all();
+        return view('asistencia_estudiantes.create', compact('cursos'));
     }
 
     public function store(Request $request)
@@ -43,14 +43,21 @@ class AsistenciaEstudianteController extends Controller
             'observacion' => 'nullable|string|max:255',
         ]);
 
-        $datos['fecha'] = now()->format('Y-m-d');
-        $datos['hora_ingreso'] = now()->format('H:i:s');
+        $datos['fecha'] = now()->setTimezone('America/La_Paz')->format('Y-m-d');
+        $datos['hora_ingreso'] = now()->setTimezone('America/La_Paz')->format('H:i:s');
+
+        // Buscar el estudiante y actualizar su contador de atrasos si corresponde
+        $estudiante = Estudiante::find($datos['id_estudiante']);
+        if ($datos['estado'] === 'Atraso') {
+            $estudiante->increment('num_atrasos');
+        }
 
         AsistenciaEstudiante::create($datos);
+
         return redirect()->route('asistencia_estudiantes.index')->with('success', 'Registro de atraso agregado.');
     }
 
-   public function edit(AsistenciaEstudiante $asistencia)
+    public function edit(AsistenciaEstudiante $asistencia)
     {
         return view('asistencia_estudiantes.edit', compact('asistencia'));
     }
@@ -71,30 +78,35 @@ class AsistenciaEstudianteController extends Controller
     public function destroy($id)
     {
         $asistencia = AsistenciaEstudiante::findOrFail($id);
+        
+        // Restar un atraso si el estado es "Atraso"
+        if ($asistencia->estado === 'Atraso') {
+            Estudiante::where('id', $asistencia->id_estudiante)->decrement('num_atrasos');
+        }
+
         $asistencia->delete();
-    
         return redirect()->route('asistencia_estudiantes.index')->with('success', 'Registro eliminado.');
     }
 
     public function getEstudiantesPorCurso(Request $request)
-{
-    $cursoId = $request->input('curso');
-    $search = $request->input('search');
+    {
+        $cursoId = $request->input('curso');
+        $search = $request->input('search');
 
-    if (!$cursoId) {
-        return response()->json([]);
+        if (!$cursoId) {
+            return response()->json([]);
+        }
+
+        $query = Estudiante::where('curso_id', $cursoId);
+
+        if ($search) {
+            $query->where(function ($q) use ($search) {
+                $q->where('nombres', 'LIKE', "%{$search}%")
+                  ->orWhere('apell_paterno', 'LIKE', "%{$search}%")
+                  ->orWhere('apell_materno', 'LIKE', "%{$search}%");
+            });
+        }
+
+        return response()->json($query->get());
     }
-
-    $query = Estudiante::where('curso_id', $cursoId);
-
-    if ($search) {
-        $query->where(function ($q) use ($search) {
-            $q->where('nombres', 'LIKE', "%{$search}%")
-              ->orWhere('apell_paterno', 'LIKE', "%{$search}%")
-              ->orWhere('apell_materno', 'LIKE', "%{$search}%");
-        });
-    }
-
-    return response()->json($query->get());
-}
 }
