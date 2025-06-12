@@ -9,7 +9,7 @@ class AsistenciaEstudiante extends Model
 {
     use HasFactory;
 
-    protected $table = 'asistencia_estudiantes'; // Nombre correcto de la tabla
+    protected $table = 'asistencia_estudiantes';
     protected $fillable = [
         'id_estudiante',
         'fecha',

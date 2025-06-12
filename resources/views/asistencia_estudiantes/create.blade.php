@@ -84,8 +84,6 @@ function cargarEstudiantes(cursoId, searchTerm) {
             return response.json();
         })
         .then(data => {
-            console.log('Datos recibidos:', data); // 📌 Esto mostrará los datos en la consola
-
             selectEstudiantes.innerHTML = '<option value="">Seleccione un estudiante</option>';
             
             if (!Array.isArray(data) || data.length === 0) {
