@@ -28,6 +28,7 @@
 
                 <x-slot name="content">
                     <x-dropdown-link :href="route('profile.edit')">
+                        <span class="icon-[mdi--account-circle] text-lg"></span>
                         {{ __('Perfil') }}
                     </x-dropdown-link>
 
@@ -36,6 +37,7 @@
                         @csrf
                         <x-dropdown-link :href="route('logout')"
                             onclick="event.preventDefault(); this.closest('form').submit();">
+                            <span class="icon-[mdi--logout] text-lg"></span>
                             {{ __('Cerrar sesión') }}
                         </x-dropdown-link>
                     </form>

@@ -51,9 +51,9 @@
             </x-nav-link>
             @endrole
 
-            @role('director|secretaria')
+            @role('admin|director|secretaria')
             <x-nav-link :href="route('inventario')" :active="request()->routeIs('inventario')"
-                icon="mdi--tool">
+                icon="icon-[mdi--box-variant]">
                 {{ __('Inventario') }}
             </x-nav-link>
             @endrole
