@@ -28,6 +28,7 @@ class DatabaseSeeder extends Seeder
             AsignacionCursoMateriaSeeder::class,
             NotaSeeder::class,
             HorarioSeeder::class,
+            InventarioSeeder::class, // También siembra ambientes
         ]);
     }
 }
