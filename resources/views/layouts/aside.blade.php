@@ -52,7 +52,7 @@
             @endrole
 
             @role('admin|director|secretaria')
-            <x-nav-link :href="route('inventario')" :active="request()->routeIs('inventario')"
+            <x-nav-link :href="route('ambiente.inventario.lista_cursos')" :active="request()->routeIs('ambiente.inventario.*')"
                 icon="icon-[mdi--box-variant]">
                 {{ __('Inventario') }}
             </x-nav-link>

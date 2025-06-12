@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Controllers\AmbienteInventarioController;
 use App\Http\Controllers\CursoEstudianteController;
 use App\Http\Controllers\CursoHorarioController;
+use App\Http\Controllers\CursoInventarioController;
 use App\Http\Controllers\EstudianteController;
 use App\Http\Controllers\DocenteController;
 use App\Http\Controllers\UsuarioController;
@@ -57,11 +59,6 @@ Route::middleware(['auth'])->prefix('/admin')->group(function () {
     
     Route::resource('docentes', DocenteController::class)->parameter('docentes', 'ci');
     
-    // Ruta de estudiantes relacionado con curso
-
-    Route::get('/inventario', function () {
-        return view('inventario');
-    })->middleware(['auth', 'verified'])->name('inventario');
 
     Route::get('/vernotas', function () {
         return view('vernotas');
@@ -83,4 +80,11 @@ Route::middleware(['auth', 'role:director'])->prefix('/director')->group(functio
 Route::middleware(['auth', 'role:docente|admin'])->prefix('/dashboard')->group(function () {
     Route::resource('curso.estudiantes', CursoEstudianteController::class)
         ->parameter('estudiantes','estudiante');
+});
+
+// Rutas para inventario
+Route::prefix('dashboard')->group(function(){
+    Route::resource('ambiente.inventario', AmbienteInventarioController::class)
+        ->except(['show']);
+    Route::get('ambiente/inventario', [AmbienteInventarioController::class, 'cursos'])->name('ambiente.inventario.lista_cursos');
 });
