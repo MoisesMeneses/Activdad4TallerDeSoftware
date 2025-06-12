@@ -7,16 +7,23 @@
         <form action="{{ route('asistencia_estudiantes.store') }}" method="POST" class="space-y-4">
             @csrf
 
-            <!-- Selección de estudiante -->
+            <!-- Selector de curso -->
+            <div>
+                <label class="font-bold">Curso:</label>
+                <select name="curso" id="curso" class="w-full border rounded px-3 py-2">
+                    <option value="">Seleccione un curso</option>
+                    @foreach ($cursos as $curso)
+                        <option value="{{ $curso->id }}">{{ $curso->nombre }}</option>
+                    @endforeach
+                </select>
+            </div>
+
+            <!-- Selector de estudiante con buscador -->
             <div>
                 <label class="font-bold">Estudiante:</label>
-                <select name="id_estudiante" required class="w-full border rounded px-3 py-2">
-                    <option value="">Seleccione un estudiante</option>
-                    @foreach ($estudiantes as $estudiante)
-                        <option value="{{ $estudiante->id }}">
-                            {{ $estudiante->nombres }} {{ $estudiante->apellidos }}
-                        </option>
-                    @endforeach
+                <input type="text" id="searchEstudiante" class="w-full border rounded px-3 py-2" placeholder="Buscar por nombre o apellido">
+                <select name="id_estudiante" id="estudiantes" class="w-full border rounded px-3 py-2">
+                     <option value="">Seleccione un estudiante</option>
                 </select>
             </div>
 
@@ -56,3 +63,44 @@
         </form>
     </div>
 </x-app-layout>
+
+<script>
+document.getElementById('curso').addEventListener('change', function() {
+    cargarEstudiantes(this.value, '');
+});
+
+document.getElementById('searchEstudiante').addEventListener('input', function() {
+    const cursoId = document.getElementById('curso').value;
+    cargarEstudiantes(cursoId, this.value);
+});
+
+function cargarEstudiantes(cursoId, searchTerm) {
+    const selectEstudiantes = document.getElementById('estudiantes');
+    selectEstudiantes.innerHTML = '<option value="">Cargando...</option>';
+
+    fetch(`http://localhost/proyecto_escuela/public/admin/estudiantes-por-curso?curso=${cursoId}&search=${searchTerm}`)
+        .then(response => {
+            if (!response.ok) throw new Error('Error en la solicitud AJAX');
+            return response.json();
+        })
+        .then(data => {
+            console.log('Datos recibidos:', data); // 📌 Esto mostrará los datos en la consola
+
+            selectEstudiantes.innerHTML = '<option value="">Seleccione un estudiante</option>';
+            
+            if (!Array.isArray(data) || data.length === 0) {
+                selectEstudiantes.innerHTML += '<option value="">No se encontraron estudiantes</option>';
+                return;
+            }
+
+            data.forEach(estudiante => {
+                const nombreCompleto = `${estudiante.nombres} ${estudiante.apell_paterno} ${estudiante.apell_materno}`;
+                selectEstudiantes.innerHTML += `<option value="${estudiante.id}">${nombreCompleto}</option>`;
+            });
+        })
+        .catch(error => {
+            console.error('Error al cargar estudiantes:', error);
+            selectEstudiantes.innerHTML = '<option value="">Error al cargar datos</option>';
+        });
+}
+</script>

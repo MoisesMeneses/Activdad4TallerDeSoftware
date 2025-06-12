@@ -51,6 +51,8 @@ Route::middleware(['auth'])->prefix('/admin')->group(function () {
     'asistencia_estudiantes' => 'asistencia_estudiante'
     ]);
 
+    Route::get('/estudiantes-por-curso', [AsistenciaEstudianteController::class, 'getEstudiantesPorCurso']);
+
     Route::resource('usuarios', UsuarioController::class)->parameters(['usuarios' => 'usuario']);
     
     Route::resource('docentes', DocenteController::class)->parameter('docentes', 'ci');

@@ -28,8 +28,9 @@ class AsistenciaEstudianteController extends Controller
 
     public function create()
     {
-        $estudiantes = Estudiante::all();
-        return view('asistencia_estudiantes.create', compact('estudiantes'));
+        $cursos = Curso::all(); // Obtener todos los cursos
+        $estudiantes = Estudiante::all(); // Lista de estudiantes
+        return view('asistencia_estudiantes.create', compact('cursos', 'estudiantes'));
     }
 
     public function store(Request $request)
@@ -67,9 +68,33 @@ class AsistenciaEstudianteController extends Controller
         return redirect()->route('asistencia_estudiantes.index')->with('success', 'Registro actualizado.');
     }
 
-    public function destroy(AsistenciaEstudiante $asistencia)
+    public function destroy($id)
     {
+        $asistencia = AsistenciaEstudiante::findOrFail($id);
         $asistencia->delete();
+    
         return redirect()->route('asistencia_estudiantes.index')->with('success', 'Registro eliminado.');
     }
+
+    public function getEstudiantesPorCurso(Request $request)
+{
+    $cursoId = $request->input('curso');
+    $search = $request->input('search');
+
+    if (!$cursoId) {
+        return response()->json([]);
+    }
+
+    $query = Estudiante::where('curso_id', $cursoId);
+
+    if ($search) {
+        $query->where(function ($q) use ($search) {
+            $q->where('nombres', 'LIKE', "%{$search}%")
+              ->orWhere('apell_paterno', 'LIKE', "%{$search}%")
+              ->orWhere('apell_materno', 'LIKE', "%{$search}%");
+        });
+    }
+
+    return response()->json($query->get());
+}
 }
