@@ -59,7 +59,7 @@
             @endrole
 
             @role('admin|docente|director|trabajador social')
-            <x-nav-link :href="route('vernotas')" :active="request()->routeIs('vernotas')"
+            <x-nav-link :href="route('notas.vernotas')" :active="request()->routeIs('vernotas')"
                 icon="icon-[mdi--note-multiple]">
                 {{ __('Ver Notas') }}
             </x-nav-link>

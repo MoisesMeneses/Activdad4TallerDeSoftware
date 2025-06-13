@@ -68,10 +68,7 @@ Route::middleware(['auth'])->prefix('/admin')->group(function () {
     Route::get('/admin/notas/ingresarnotas', [NotaController::class, 'ingresar'])->name('notas.ingresar');
     Route::post('/notas/guardar', [NotaController::class, 'guardar'])->name('notas.guardar');
     Route::post('/admin/notas/listar', [NotaController::class, 'listar'])->name('notas.listar');
-
-    Route::get('/vernotas', function () {
-        return view('vernotas');
-    })->middleware(['auth', 'verified'])->name('vernotas');
+    Route::get('/admin/notas/vernotas', [NotaController::class, 'verNotas'])->name('notas.vernotas');
 
     // Ruta para los horarios
     Route::resource('curso.horario',CursoHorarioController::class); 

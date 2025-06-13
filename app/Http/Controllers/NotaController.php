@@ -75,4 +75,24 @@ class NotaController extends Controller
 
         return redirect()->route('notas.seleccionar')->with('success', 'Notas guardadas correctamente.');
     }
+
+    public function verNotas(Request $request)
+    {
+        $cursos = Curso::all();
+        $estudiantes = collect();
+    
+        if ($request->curso_id) {
+            $estudiantes = Estudiante::where('curso_id', $request->curso_id)->get();
+        }
+
+        $notas = collect();
+        $materias = collect();
+
+        if ($request->id_estudiante) {
+            $notas = Nota::where('id_estudiante', $request->id_estudiante)->get()->groupBy('id_materia');
+            $materias = Materia::whereIn('id', $notas->keys())->get();
+        }
+
+        return view('notas.vernotas', compact('cursos', 'estudiantes', 'notas', 'materias'));
+    }
 }

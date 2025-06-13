@@ -13,7 +13,6 @@ class NotaSeeder extends Seeder
      */
     public function run(): void
     {
-        // Generar 100 notas
-        Nota::factory(50)->create();
+        
     }
 }

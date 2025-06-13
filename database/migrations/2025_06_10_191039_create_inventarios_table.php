@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('inventario', function (Blueprint $table) {
             $table->id();
-            $table->string('nombre', 100)->unique();
+            $table->string('nombre', 100);
             $table->string('proveedor', 100)->nullable();
             $table->unsignedInteger('cantidad')->default(1);
             $table->string('descripcion', 255)->nullable();// Estado
