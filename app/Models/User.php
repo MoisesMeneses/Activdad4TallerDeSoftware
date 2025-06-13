@@ -20,7 +20,7 @@ class User extends Authenticatable
      *
      * @var array<int, string>
      */
-    protected $table = 'usuarios'; // Nombre de la tabla
+    protected $table = 'usuarios';
     protected $fillable = [
         'email',
         'password',
@@ -39,7 +39,6 @@ class User extends Authenticatable
         'updated_at',
     ];
 
-    // añadir atributo rol a los atributos serializados
     protected $appends = ['rol', 'nombre_completo'];
 
     /**
@@ -52,25 +51,21 @@ class User extends Authenticatable
         'password' => 'hashed',
     ];
 
-    // Relacion con el modelo Personal
-    public function personal(): BelongsTo
+    public function personal()
     {
-        return $this->belongsTo(Personal::class);
+        return $this->belongsTo(Personal::class, 'personal_ci', 'ci');
     }
 
-    // Obtener el nombre del usuario
     public function getNombreCompletoAttribute(): string
     {
         if($this->personal) {
             return $this->personal->nombres . ' ' . $this->personal->apell_materno . ' ' . $this->personal->apell_paterno;
         }
-        return null;
+        return '';
     }
 
-    // Obtener el rol del usuario
     public function getRolAttribute(): string
     {
         return $this->getRoleNames()->first() ?? 'Docente';
     }
-
 }

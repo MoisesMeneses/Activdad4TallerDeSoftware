@@ -12,10 +12,10 @@ class Personal extends Model
 {
     use HasFactory;
 
-    protected $table = 'personal'; // Nombre de la tabla
-    protected $primaryKey = 'ci';  // Clave primaria
-    public $incrementing = false; // No es autoincremental
-    protected $keyType = 'string'; // Tipo de clave primaria
+    protected $table = 'personal';
+    protected $primaryKey = 'ci';
+    public $incrementing = false; 
+    protected $keyType = 'string'; 
     protected $fillable = [
         'ci',
         'nombres',
@@ -24,13 +24,11 @@ class Personal extends Model
         'carga_horaria',
     ];
 
-    // Relacion con los horarios del personal
     public function horarios(): HasMany
     {
         return $this->hasMany(HorarioPersonal::class);
     }
 
-    // Relacion con roles con spatie/laravel-permission
     public function roles(): BelongsToMany
     {
         return $this->belongsToMany(
@@ -57,15 +55,18 @@ class Personal extends Model
             'secretaria' => 'Secretaria(o)',
             'regente' => 'Regente',
         ];
-        // Si no tiene usuario, retornar 'Sin rol'
         if (!$this->usuario) {
             return 'Docente';
         }
-        // Si tiene usuario, retornar el primer rol asociado
         $roles = $this->usuario->roles;
         if ($roles->isEmpty()) {
             return 'Docentes';
         }
         return $roles_nombre[$roles->first()->name] ?? $roles->first()->name;
+    }
+
+   public function materias()
+    {
+        return $this->belongsToMany(Materia::class, 'materia_personal', 'ci_personal', 'id_materia');
     }
 }

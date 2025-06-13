@@ -65,6 +65,13 @@
             </x-nav-link>
             @endrole
 
+            @role('admin|docente|')
+           <x-nav-link :href="route('notas.seleccionar')" :active="request()->routeIs('notas.seleccionar')"
+                icon="icon-[mdi--note-multiple]">
+                {{ __('Ingresar Notas') }}
+            </x-nav-link>
+            @endrole
+
             @role('admin|secretaria|director|docente computacion|docente')
             <x-nav-link :href="route('curso.horario.lista_cursos')" :active="request()->routeIs('curso.horario.*')"
                 icon="icon-[mdi--invoice-schedule]">

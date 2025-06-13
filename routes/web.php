@@ -11,6 +11,7 @@ use App\Http\Controllers\UsuarioController;
 use App\Http\Controllers\AsistenciaEstudianteController;
 use App\Http\Controllers\HorarioController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\NotaController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -63,6 +64,10 @@ Route::middleware(['auth'])->prefix('/admin')->group(function () {
     Route::get('/admin/docentes/{ci}/asistencias', [AsistenciaDocenteController::class, 'index'])
     ->name('docentes.asistencias');
     
+    Route::get('/notas/seleccionar', [NotaController::class, 'seleccionar'])->name('notas.seleccionar');
+    Route::get('/admin/notas/ingresarnotas', [NotaController::class, 'ingresar'])->name('notas.ingresar');
+    Route::post('/notas/guardar', [NotaController::class, 'guardar'])->name('notas.guardar');
+    Route::post('/admin/notas/listar', [NotaController::class, 'listar'])->name('notas.listar');
 
     Route::get('/vernotas', function () {
         return view('vernotas');

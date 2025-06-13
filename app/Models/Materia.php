@@ -20,7 +20,6 @@ class Materia extends Model
         'updated_at',
         'pivot',
     ];
-    // sin timestamps
     public $timestamps = false;
 
     // Relacion con cursos a traves de la tabla pivot CursoMateria
@@ -34,5 +33,10 @@ class Materia extends Model
     {
         return $this->belongsToMany(Horario::class, 'asignacion_curso_materia', 'materia_id', 'asignatura_id')
             ->using(pivot\AsignacionCursoMateria::class);
+    }
+
+    public function docentes()
+    {
+        return $this->belongsToMany(Personal::class, 'materia_personal', 'id_materia', 'ci_personal');
     }
 }

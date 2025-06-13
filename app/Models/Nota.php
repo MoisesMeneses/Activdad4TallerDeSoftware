@@ -4,15 +4,21 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Nota extends Model
 {
     use HasFactory;
 
-    // relacion con Estudiante
-    public function estudiante(): BelongsTo
+    protected $fillable = ['trimestre', 'puntaje', 'id_estudiante', 'id_materia'];
+
+    public function estudiante()
     {
-        return $this->belongsTo(Estudiante::class);
+        return $this->belongsTo(Estudiante::class, 'id_estudiante', 'id');
     }
+
+    public function materia()
+    {
+        return $this->belongsTo(Materia::class, 'id_materia', 'id');
+    }
+    
 }
