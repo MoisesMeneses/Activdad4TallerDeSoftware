@@ -18,6 +18,7 @@
                     <th class="py-2 px-4 text-left">CI</th>
                     <th class="py-2 px-4 text-left">Nombre</th>
                     <th class="py-2 px-4 text-left">Email</th>
+                    <th class="py-2 px-4 text-left">Rol</th>
                     <th class="py-2 px-4 text-left">Acciones</th>
                 </tr>
             </thead>
@@ -27,6 +28,7 @@
                         <td class="py-2 px-4">{{ $usuario->personal_ci }}</td>
                         <td class="py-2 px-4">{{ $usuario->personal->nombres ?? '-' }} {{ $usuario->personal->apell_paterno ?? '' }}</td>
                         <td class="py-2 px-4">{{ $usuario->email }}</td>
+                        <td class="py-2 px-4">{{ $usuario->rol_nombre }}</td>
                         <td class="py-2 px-4">
                             <a href="{{ route('usuarios.edit', $usuario->id) }}" class="text-yellow-600 hover:underline mr-3">Editar</a>
                             <form action="{{ route('usuarios.destroy', $usuario->id) }}" method="POST" class="inline" onsubmit="return confirm('¿Eliminar este usuario?');">

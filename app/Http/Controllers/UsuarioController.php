@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Rol;
 use App\Models\User;
 use App\Models\Personal;
 use Illuminate\Http\Request;
@@ -17,7 +18,8 @@ class UsuarioController extends Controller
     public function create()
     {
         $docentes = Personal::all();
-        return view('usuarios.create', compact('docentes'));
+        $roles = Rol::all();
+        return view('usuarios.create', compact('docentes', 'roles'));
     }
 
     public function store(Request $request)
@@ -26,18 +28,21 @@ class UsuarioController extends Controller
             'email' => 'required|email|unique:usuarios,email',
             'password' => 'required|string|min:6|confirmed',
             'personal_ci' => 'required|exists:personal,ci',
+            'rol' => 'required|exists:roles,id',
         ]);
 
         $datos['password'] = bcrypt($datos['password']);
-        User::create($datos);
+        $usuario = User::create($datos);
+        $usuario->syncRoles(Rol::find($datos['rol']));
 
         return redirect()->route('usuarios.index')->with('success', 'Usuario creado correctamente.');
     }
 
     public function edit(User $usuario)
     {
-        $docentes = Personal::all();
-        return view('usuarios.edit', compact('usuario', 'docentes'));
+        $personal = Personal::all();
+        $roles = Rol::all();
+        return view('usuarios.edit', compact('usuario', 'personal','roles'));
     }
 
     public function update(Request $request, User $usuario)
@@ -48,6 +53,10 @@ class UsuarioController extends Controller
             'personal_ci' => 'required|exists:personal,ci',
         ]);
 
+        $rol = $request->validate([
+            'rol' => 'exists:roles,id',
+        ]);
+
         if ($request->filled('password')) {
             $datos['password'] = bcrypt($request->password);
         } else {
@@ -55,6 +64,7 @@ class UsuarioController extends Controller
         }
 
         $usuario->update($datos);
+        $usuario->syncRoles(Rol::find($rol['rol']));
 
         return redirect()->route('usuarios.index')->with('success', 'Usuario actualizado correctamente.');
     }

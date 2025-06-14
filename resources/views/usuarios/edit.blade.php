@@ -12,7 +12,7 @@
             <div>
                 <label for="personal_ci" class="font-bold">Docente</label>
                 <select name="personal_ci" class="w-full border rounded px-3 py-2">
-                    @foreach ($docentes as $docente)
+                    @foreach ($personal as $docente)
                         <option value="{{ $docente->ci }}" {{ $usuario->personal_ci == $docente->ci ? 'selected' : '' }}>
                             {{ $docente->nombres }} {{ $docente->apell_paterno }}
                         </option>
@@ -49,6 +49,19 @@
                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                 @enderror
             </div>
+             <!-- Rol del Usuario -->
+            <div>
+                <label for="rol" class="font-bold">Rol</label>
+                <select name="rol" class="w-full border rounded px-3 py-2">
+                    @foreach ($roles as $rol)
+                        <option value="{{ $rol->id }}" {{ $usuario->rol == $rol->name ? 'selected' : '' }}>{{ $rol->nombre }}</option>
+                    @endforeach
+                </select>
+                @error('rol')
+                    <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                @enderror
+            </div>
+
 
             <!-- Botones -->
             <div class="flex space-x-3">
