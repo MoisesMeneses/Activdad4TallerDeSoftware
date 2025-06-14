@@ -8,6 +8,18 @@ use Illuminate\Http\Request;
 
 class CursoHorarioController extends Controller
 {
+    // Asignacion de permisos para el controlador
+    public function __construct()
+    {
+        $this->middleware('can:ver horario')
+            ->only(['cursos', 'index']);
+        $this->middleware('can:crear horario')
+            ->only(['create', 'store']);
+        $this->middleware('can:editar horario')
+            ->only(['edit', 'update']);
+        $this->middleware('can:eliminar horario')
+            ->only(['destroy']);
+    }
     /**
      * Display a listing of the resource.
      */

@@ -30,19 +30,19 @@
                 {{ __('Inicio') }}
             </x-nav-link>
             <!-- Puedes agregar más enlaces aquí -->
-            @role('admin|director')
+            @can('ver usuario')
             <x-nav-link :href="route('usuarios.index')" :active="request()->routeIs('usuarios.*')">
                 <span class="icon-[mdi--user] mr-2"></span>
                 {{ __('Usuarios') }}
             </x-nav-link>
-            @endrole
+            @endcan
 
-            @role("admin|director|secretaria")
-           <x-nav-link :href="route('docentes.index')" :active="request()->routeIs('docentes.*')"
+            @can('ver personal')
+            <x-nav-link :href="route('docentes.index')" :active="request()->routeIs('docentes.*')"
             icon="icon-[mdi--teacher]">
                 {{ __('Personal') }}
             </x-nav-link>
-            @endrole
+            @endcan
 
             @can('ver estudiante')
             <x-nav-link :href="route('curso.estudiantes.index',1)" :active="request()->routeIs('curso.estudiantes.*')"
@@ -51,41 +51,41 @@
             </x-nav-link>
             @endcan
 
-            @role('admin|director|secretaria')
+            @can('ver inventario')
             <x-nav-link :href="route('ambiente.inventario.lista_cursos')" :active="request()->routeIs('ambiente.inventario.*')"
                 icon="icon-[mdi--box-variant]">
                 {{ __('Inventario') }}
             </x-nav-link>
-            @endrole
+            @endcan
 
-            @role('admin|docente|director|trabajador social')
+            @can('ver nota')
             <x-nav-link :href="route('notas.vernotas')" :active="request()->routeIs('vernotas')"
                 icon="icon-[mdi--note-multiple]">
                 {{ __('Ver Notas') }}
             </x-nav-link>
-            @endrole
+            @endcan
 
-            @role('admin|docente|')
-           <x-nav-link :href="route('notas.seleccionar')" :active="request()->routeIs('notas.seleccionar')"
+            @can('crear nota')
+            <x-nav-link :href="route('notas.seleccionar')" :active="request()->routeIs('notas.seleccionar')"
                 icon="icon-[mdi--note-multiple]">
                 {{ __('Ingresar Notas') }}
             </x-nav-link>
-            @endrole
+            @endcan
 
-            @role('admin|secretaria|director|docente computacion|docente')
+            @can('ver horario')
             <x-nav-link :href="route('curso.horario.lista_cursos')" :active="request()->routeIs('curso.horario.*')"
                 icon="icon-[mdi--invoice-schedule]">
     
                 {{ __('Horarios') }}
             </x-nav-link>
-            @endrole
+            @endcan
 
-            @role('director|admin|regente|trabajador social')
+            @can('ver asistencia')
             <x-nav-link :href="route('asistencia_estudiantes.index')" :active="request()->routeIs('asistencia_estudiantes.*')"
                 icon="icon-[mdi--clock-alert]">
                 {{ __('Atrasos Estudiantes') }}
             </x-nav-link>
-            @endrole
+            @endcan
 
         </nav>
     </div>

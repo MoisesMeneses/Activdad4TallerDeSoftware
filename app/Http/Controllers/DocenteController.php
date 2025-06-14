@@ -7,6 +7,18 @@ use Illuminate\Http\Request;
 
 class DocenteController extends Controller
 {
+    // Asignacion de permisos para el controlador
+    public function __construct()
+    {
+        $this->middleware('can:ver docente')
+            ->only(['index', 'show']);
+        $this->middleware('can:crear docente')
+            ->only(['create', 'store']);
+        $this->middleware('can:editar docente')
+            ->only(['edit', 'update']);
+        $this->middleware('can:eliminar docente')
+            ->only(['destroy']);
+    }
     /**
      * Mostrar la lista de docentes (por ahora, todo el personal).
      */

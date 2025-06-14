@@ -9,6 +9,18 @@ use Illuminate\Http\Request;
 
 class AsistenciaEstudianteController extends Controller
 {
+    // Asignacion de permisos para el controlador
+    public function __construct()
+    {
+        $this->middleware('can:ver asistencia')
+            ->only(['index', 'show']);
+        $this->middleware('can:crear asistencia')
+            ->only(['create', 'store']);
+        $this->middleware('can:editar asistencia')
+            ->only(['edit', 'update']);
+        $this->middleware('can:eliminar asistencia')
+            ->only(['destroy']);
+    }
     public function index(Request $request)
     {
         $cursos = Curso::all();

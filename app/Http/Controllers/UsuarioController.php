@@ -9,6 +9,18 @@ use Illuminate\Http\Request;
 
 class UsuarioController extends Controller
 {
+    // Asignacion de permisos para el controlador
+    public function __construct()
+    {
+        $this->middleware('can:ver usuario')
+            ->only(['index', 'show']);
+        $this->middleware('can:crear usuario')
+            ->only(['create', 'store']);
+        $this->middleware('can:editar usuario')
+            ->only(['edit', 'update']);
+        $this->middleware('can:eliminar usuario')
+            ->only(['destroy']);
+    }
     public function index()
     {
         $usuarios = User::with('personal')->get();
