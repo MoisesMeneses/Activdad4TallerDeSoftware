@@ -10,13 +10,13 @@ class DocenteController extends Controller
     // Asignacion de permisos para el controlador
     public function __construct()
     {
-        $this->middleware('can:ver docente')
+        $this->middleware('can:ver personal')
             ->only(['index', 'show']);
-        $this->middleware('can:crear docente')
+        $this->middleware('can:crear personal')
             ->only(['create', 'store']);
-        $this->middleware('can:editar docente')
+        $this->middleware('can:editar personal')
             ->only(['edit', 'update']);
-        $this->middleware('can:eliminar docente')
+        $this->middleware('can:eliminar personal')
             ->only(['destroy']);
     }
     /**
