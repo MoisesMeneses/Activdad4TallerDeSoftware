@@ -15,12 +15,15 @@
             <p><strong>Teléfono del Tutor:</strong> {{ $estudiante->telefono_tutor }}</p>
         </div>
         <div class="flex justify-start space-x-2 mt-4">
+            @can('editar estudiante')
             <a href="{{ route('curso.estudiantes.edit', ['curso' => $curso->id, 'estudiante' => $estudiante->id]) }}" class="bg-gray-200 uppercase border border-gray-400 px-2 py-2">
                 Editar
             </a>
+            @endcan
             <a href="{{ route('curso.estudiantes.index', $curso->id) }}" class="bg-gray-200 uppercase border border-gray-400 px-2 py-2">
                 Volver a la lista
             </a>
+            @can('eliminar estudiante')
             <form action="{{ route('curso.estudiantes.destroy', ['curso' => $curso->id, 'estudiante' => $estudiante->id]) }}" method="POST" class="inline">
                 @csrf
                 @method('DELETE')
@@ -31,7 +34,7 @@
                     Eliminar
                 </button>
             </form>
-
+            @endcan
         </div>
     </div>
 

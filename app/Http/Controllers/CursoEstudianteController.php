@@ -10,6 +10,17 @@ use Illuminate\Http\Request;
 
 class CursoEstudianteController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('can:ver estudiante')
+            ->only(['index', 'show']);
+        $this->middleware('can:crear estudiante')
+            ->only(['create', 'store']);
+        $this->middleware('can:editar estudiante')
+            ->only(['edit', 'update']);
+        $this->middleware('can:eliminar estudiante')
+            ->only(['destroy']);
+    }
     /**
      * Display a listing of the resource.
      */
@@ -35,7 +46,7 @@ class CursoEstudianteController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(StoreEstudianteRequest $request, Curso $curso)
+    public function store(UpdateEstudianteRequest $request, Curso $curso)
     {
         $datos = $request->validated();
         //return $datos;

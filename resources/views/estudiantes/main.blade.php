@@ -11,7 +11,7 @@
                 @include('estudiantes.partials.search-form')
             </section>
             <!-- Boton para crear un nuevo estudiante -->
-            
+
             <main>
                 <!-- Comprobar si la variable $estudiantes está definida -->
                 @if ($estudiantes == null || $estudiantes->isEmpty())
@@ -19,64 +19,48 @@
                         <p>Seleccione un curso para ver los estudiantes.</p>
                     </div>
                 @else
-                <div class="flex justify-start mb-4">
-                <a href="{{ route('curso.estudiantes.create', $curso->id) }}" class="inline-flex items-center px-4 py-2 bg-green-800 text-white font-semibold rounded-md">
-                    Añadir Estudiante al Curso
-                </a>
+                    <div class="flex justify-start mb-4">
 
-                <!-- Mostar mensajes de insertar, actualizar o eliminar -->
-                @if (session('success'))
-                    <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative mb-4" role="alert">
-                        <strong class="font-bold">{{ session('success') }}</strong>
+                        @can('crear estudiante')
+                        <a href="{{ route('curso.estudiantes.create', $curso->id) }}"
+                            class="inline-flex items-center px-4 py-2 bg-green-800 text-white font-semibold rounded-md">
+                            Añadir Estudiante al Curso
+                        </a>
+                        @endcan
+
+                        <!-- Mostar mensajes de insertar, actualizar o eliminar -->
+                        @if (session('success'))
+                            <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative mb-4"
+                                role="alert">
+                                <strong class="font-bold">{{ session('success') }}</strong>
+                            </div>
+                        @endif
                     </div>
-                @endif
-            </div>
-                <table class="min-w-full divide-y divide-gray-200">
-                    <thead class="bg-gray-50">
-                        <tr>
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                Nombre
-                            </th>
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                Paterno
-                            </th>
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                Materno
-                            </th>
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                Acciones
-                            </th>
-                        </tr>
-                    </thead>
-                    <tbody class="bg-white divide-y divide-gray-200">
+                    <div
+                        class="bg-gray-50 rounded-t px-4 py-2 font-semibold text-gray-600 flex flex-col sm:flex-row gap-2 border-b">
+                        <div class="sm:w-1/3">Nombre</div>
+                        <div class="sm:w-1/3">Apellido Paterno</div>
+                        <div class="sm:w-1/3">Apellido Materno</div>
+                    </div>
+                    <ul class="divide-y divide-gray-200 bg-white rounded-b shadow">
                         @foreach ($estudiantes as $estudiante)
-                            <tr>
-                                <td class="px-6 py-4 whitespace-nowrap">
-                                    {{ $estudiante->nombres }}
-                                </td>
-                                <td class="px-6 py-4 whitespace-nowrap">
-                                    {{ $estudiante->apell_paterno }}
-                                </td>
-                                <td class="px-6 py-4 whitespace-nowrap">
-                                    {{ $estudiante->apell_materno }}
-                                </td>
-                                <td class="px-6 py-4 whitespace-nowrap">
-                                    <div class="flex space-x-2">
-                                        <a 
-                                            href="{{ route('curso.estudiantes.show', ['curso' => $curso->id, 'estudiante' => $estudiante->id]) }}"
-                                            class="text-blue-600 hover:text-blue-900">Ver</a>
-                                        <a href="{{ route('curso.estudiantes.edit', ['curso' => $curso->id, 'estudiante' => $estudiante->id]) }}" class="text-yellow-600 hover:text-yellow-900">Editar</a>
-                                        <form action="{{ route('curso.estudiantes.destroy', ['curso' => $curso->id, 'estudiante' => $estudiante->id]) }}" method="POST" onsubmit="return confirm('¿Estás seguro de eliminar este estudiante?');">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="text-red-600 hover:text-red-900">Eliminar</button>
-                                        </form>
+                            <li>
+                                <a href="{{ route('curso.estudiantes.show', ['curso' => $curso->id, 'estudiante' => $estudiante->id]) }}"
+                                    class="flex items-center px-4 py-4 hover:bg-gray-100 transition-colors cursor-pointer">
+                                    <div class="flex flex-col sm:flex-row flex-1 gap-2">
+                                        <div class="sm:w-1/3"><span
+                                                class="font-semibold text-gray-800">{{ $estudiante->nombres }}</span>
+                                        </div>
+                                        <div class="sm:w-1/3"><span
+                                                class="text-gray-700">{{ $estudiante->apell_paterno }}</span></div>
+                                        <div class="sm:w-1/3"><span
+                                                class="text-gray-700">{{ $estudiante->apell_materno }}</span></div>
                                     </div>
-                                </td>  
-                            </tr>
+                                    <span class="text-blue-600 hover:underline ml-2">Ver</span>
+                                </a>
+                            </li>
                         @endforeach
-                    </tbody>
-                </table>
+                    </ul>
                 @endif
             </main>
         </div>

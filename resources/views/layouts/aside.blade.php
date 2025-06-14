@@ -23,7 +23,7 @@
         <!-- User Info & Dropdown -->
         <div class="border-t py-4  border-b">
             <div class="text-gray-50 font-semibold">{{ Auth::user()->nombre_completo }}</div>
-            <div class="text-green-600 text-sm font-bold">{{ Auth::user()->rol }}</div>    
+            <div class="text-green-600 text-sm font-bold">{{ Auth::user()->rol_nombre }}</div>    
         </div>
         <nav class="flex flex-col space-y-2 mt-4">
             <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')" icon="icon-[mdi--home]">
@@ -44,12 +44,12 @@
             </x-nav-link>
             @endrole
 
-            @role("admin|director|regente|trabajador social")
+            @can('ver estudiante')
             <x-nav-link :href="route('curso.estudiantes.index',1)" :active="request()->routeIs('curso.estudiantes.*')"
                 icon="icon-[mdi--human-child]">
                 {{ __('Estudiantes') }}
             </x-nav-link>
-            @endrole
+            @endcan
 
             @role('admin|director|secretaria')
             <x-nav-link :href="route('ambiente.inventario.lista_cursos')" :active="request()->routeIs('ambiente.inventario.*')"

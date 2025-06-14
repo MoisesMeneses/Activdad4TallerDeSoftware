@@ -83,7 +83,7 @@ Route::middleware(['auth', 'role:director'])->prefix('/director')->group(functio
 });
 
 // Rutas para docentes
-Route::middleware(['auth', 'role:docente|admin|director|regente|trabajador social'])->prefix('/dashboard')->group(function () {
+Route::middleware(['auth'])->prefix('/dashboard')->group(function () {
     Route::resource('curso.estudiantes', CursoEstudianteController::class)
         ->parameter('estudiantes','estudiante');
 });
