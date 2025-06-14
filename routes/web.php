@@ -62,11 +62,11 @@ Route::middleware(['auth'])->prefix('/admin')->group(function () {
     Route::get('/admin/docentes/{ci}/asistencias', [AsistenciaDocenteController::class, 'index'])
     ->name('docentes.asistencias');
     
-    Route::get('/notas/seleccionar', [NotaController::class, 'seleccionar'])->name('notas.seleccionar');
-    Route::get('/admin/notas/ingresarnotas', [NotaController::class, 'ingresar'])->name('notas.ingresar');
-    Route::post('/notas/guardar', [NotaController::class, 'guardar'])->name('notas.guardar');
-    Route::post('/admin/notas/listar', [NotaController::class, 'listar'])->name('notas.listar');
-    Route::get('/admin/notas/vernotas', [NotaController::class, 'verNotas'])->name('notas.vernotas');
+    //Route::get('/notas/seleccionar', [NotaController::class, 'seleccionar'])->name('notas.seleccionar');
+    //Route::get('/admin/notas/ingresarnotas', [NotaController::class, 'ingresar'])->name('notas.ingresar');
+    //Route::post('/notas/guardar', [NotaController::class, 'guardar'])->name('notas.guardar');
+    //Route::post('/admin/notas/listar', [NotaController::class, 'listar'])->name('notas.listar');
+    //Route::get('/admin/notas/vernotas', [NotaController::class, 'verNotas'])->name('notas.vernotas');
 
     // Ruta para los horarios
     Route::resource('curso.horario',CursoHorarioController::class); 
@@ -91,4 +91,11 @@ Route::prefix('dashboard')->group(function(){
     Route::resource('ambiente.inventario', AmbienteInventarioController::class)
         ->except(['show']);
     Route::get('ambiente/inventario', [AmbienteInventarioController::class, 'cursos'])->name('ambiente.inventario.lista_cursos');
+});
+
+// Rutas para notas
+Route::middleware(['auth'])->controller(NotaController::class)->prefix('/notas')->group(function () {
+    Route::get('/curso', 'cursos')->name('notas.cursos');
+    Route::get('/curso/{curso}/estudiantes', 'estudiantes')->name('notas.estudiantes');
+    Route::get('/estudiantes/{estudiante}/nota', 'notaEstudiante')->name('notas.estudiante');
 });

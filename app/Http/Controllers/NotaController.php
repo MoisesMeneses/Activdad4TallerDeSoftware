@@ -11,6 +11,39 @@ use App\Models\Personal;
 
 class NotaController extends Controller
 {
+    // Lista de Cursos
+    public function cursos()
+    {
+        $cursos = Curso::all();
+        return view('notas.main', compact('cursos'));
+    }
+
+    public function asignaturas(Curso $curso)
+    {
+        $asignaturas = $curso->materias()->get();
+        return view('notas.asignaturas', compact('curso', 'asignaturas'));
+    }
+
+    public function estudiantes(Curso $curso)
+    {
+        $estudiantes = $curso->estudiantes()->get();
+        return view('notas.estudiantes', compact('curso', 'estudiantes'));
+    }
+
+    // Nota de un estudiante
+    public function notaEstudiante(Estudiante $estudiante)
+    {
+        // Obtener todas las notas del estudiante con asignatura y materia
+        $notas = $estudiante->curso->asignaturas()->with([
+            'materia',
+            'notas' => function ($q) use ($estudiante) {
+                $q->where('estudiante_id', $estudiante->id)->orderBy('trimestre');
+            }
+        ])->get();
+        return view('notas.estudianteNotas', compact('estudiante', 'notas'));
+    }
+
+
     public function seleccionar()
     {
         $usuario = auth()->user();
@@ -19,7 +52,7 @@ class NotaController extends Controller
 
         if ($materias->isEmpty()) {
             return view('notas.seleccionar', compact('materias'))
-                   ->with('error', 'Usted no tiene materias asignadas.');
+                ->with('error', 'Usted no tiene materias asignadas.');
         }
 
         $cursos = Curso::whereHas('materias', function ($query) use ($materias) {
@@ -80,7 +113,7 @@ class NotaController extends Controller
     {
         $cursos = Curso::all();
         $estudiantes = collect();
-    
+
         if ($request->curso_id) {
             $estudiantes = Estudiante::where('curso_id', $request->curso_id)->get();
         }

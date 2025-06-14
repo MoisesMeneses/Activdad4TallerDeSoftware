@@ -59,18 +59,12 @@
             @endcan
 
             @can('ver nota')
-            <x-nav-link :href="route('notas.vernotas')" :active="request()->routeIs('vernotas')"
+            <x-nav-link :href="route('notas.cursos')" :active="request()->routeIs('notas.*')"
                 icon="icon-[mdi--note-multiple]">
                 {{ __('Ver Notas') }}
             </x-nav-link>
             @endcan
-
-            @can('crear nota')
-            <x-nav-link :href="route('notas.seleccionar')" :active="request()->routeIs('notas.seleccionar')"
-                icon="icon-[mdi--note-multiple]">
-                {{ __('Ingresar Notas') }}
-            </x-nav-link>
-            @endcan
+            
 
             @can('ver horario')
             <x-nav-link :href="route('curso.horario.lista_cursos')" :active="request()->routeIs('curso.horario.*')"
