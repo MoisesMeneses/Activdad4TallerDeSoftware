@@ -3,6 +3,7 @@
 namespace App\Models\pivot;
 
 use App\Models\Horario;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Pivot;
 
 class AsignacionCursoMateria extends Pivot
@@ -29,7 +30,19 @@ class AsignacionCursoMateria extends Pivot
     // Pertenece a una materia
     public function materia()
     {
-        return $this->belongsTo('App\Models\Materia', 'materia_id');
+        return $this->belongsTo(\App\Models\Materia::class, 'materia_id');
+    }
+
+    // Una asignatura pertenece a un curso
+    public function curso()
+    {
+        return $this->belongsTo(\App\Models\Curso::class);
+    }
+
+    // Relacion con Notas
+    public function notas()
+    {
+        return $this->hasMany(\App\Models\Nota::class, 'asignatura_id');
     }
 
     public function getMateriaNombreAttribute()
@@ -37,6 +50,5 @@ class AsignacionCursoMateria extends Pivot
         return $this->materia->nombre;
     }
 
- 
 
 }

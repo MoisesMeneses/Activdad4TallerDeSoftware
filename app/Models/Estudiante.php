@@ -35,6 +35,19 @@ class Estudiante extends Model
         return $this->belongsTo(Curso::class);
     }
 
+    public function notas()
+    {
+        return $this->hasMany(Nota::class);
+    }
+
+    // Asignaturas del estudiante
+    public function asignaturas()
+    {
+        return $this->curso->asignaturas;
+    }
+
+
+
     public function getNombreCursoAttribute()
     {
         return $this->curso->nombre;
@@ -45,10 +58,7 @@ class Estudiante extends Model
         return "{$this->nombres} {$this->apell_paterno} {$this->apell_materno}";
     }
 
-    public function notas()
-    {
-        return $this->hasMany(Nota::class);
-    }
+   
 
     // Obtener los horarios a travez Estudiante->AsignacionCursoMateria->Horario
 }
