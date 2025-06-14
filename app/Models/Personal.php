@@ -32,7 +32,7 @@ class Personal extends Model
     public function roles(): BelongsToMany
     {
         return $this->belongsToMany(
-            \Spatie\Permission\Models\Role::class,
+            Rol::class,
             'model_has_roles',
             'model_id',
             'role_id',
@@ -50,17 +50,18 @@ class Personal extends Model
     {
         $roles_nombre = [
             'admin' => 'Administrador',
-            'docente' => 'Docente',
             'director' => 'Director',
             'secretaria' => 'Secretaria(o)',
+            'docente' => 'Docente',
+            'docente computacion' => 'Docente de Computación',
             'regente' => 'Regente',
         ];
         if (!$this->usuario) {
-            return 'Docente';
+            return 'Sin Usuario';
         }
         $roles = $this->usuario->roles;
         if ($roles->isEmpty()) {
-            return 'Docentes';
+            return 'Sin Rol';
         }
         return $roles_nombre[$roles->first()->name] ?? $roles->first()->name;
     }

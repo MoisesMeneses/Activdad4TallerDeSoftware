@@ -13,7 +13,7 @@ use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable
 {
-    use HasApiTokens, HasFactory, Notifiable,HasRoles;
+    use HasApiTokens, HasFactory, Notifiable, HasRoles;
 
     /**
      * The attributes that are mass assignable.
@@ -58,7 +58,7 @@ class User extends Authenticatable
 
     public function getNombreCompletoAttribute(): string
     {
-        if($this->personal) {
+        if ($this->personal) {
             return $this->personal->nombres . ' ' . $this->personal->apell_materno . ' ' . $this->personal->apell_paterno;
         }
         return '';
@@ -66,6 +66,31 @@ class User extends Authenticatable
 
     public function getRolAttribute(): string
     {
-        return $this->getRoleNames()->first() ?? 'Docente';
+
+        if ($this->roles->isEmpty()) {
+            return 'no rol';
+        }
+        return $this->roles->first()->name;
+
+    }
+
+    // Retornar solo rol sin convertir
+    public function getRolNombreAttribute(): string
+    {
+
+        $roles_nombre = [
+            'admin' => 'Administrador',
+            'director' => 'Director',
+            'secretaria' => 'Secretaria(o)',
+            'docente' => 'Docente',
+            'docente computacion' => 'Docente de Computación',
+            'regente' => 'Regente',
+            'trabajador social' => 'Trabajador Social',
+        ];
+        if ($this->roles->isEmpty()) {
+            return 'Sin Rol';
+        }
+        $rol = $this->roles->first()->name;
+        return $roles_nombre[$rol] ?? $rol;
     }
 }
