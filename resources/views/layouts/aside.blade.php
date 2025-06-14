@@ -40,7 +40,7 @@
             @role("admin|director|secretaria")
            <x-nav-link :href="route('docentes.index')" :active="request()->routeIs('docentes.*')"
             icon="icon-[mdi--teacher]">
-                {{ __('Docentes') }}
+                {{ __('Personal') }}
             </x-nav-link>
             @endrole
 
