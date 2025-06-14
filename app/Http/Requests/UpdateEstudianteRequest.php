@@ -22,7 +22,7 @@ class UpdateEstudianteRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'ci' => 'required|string|max:20|unique:estudiantes,ci',
+            'ci' => 'required|string|max:20|unique:estudiantes,ci,' . $this->route('estudiante')->id,
             'nombres' => 'required|string|max:100',
             'apell_paterno' => 'string|max:50|nullable',
             'apell_materno' => 'string|max:50|nullable',
