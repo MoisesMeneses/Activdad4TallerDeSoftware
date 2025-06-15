@@ -19,9 +19,9 @@ class RoleSeeder extends Seeder
     ];
 
     // Asigna permisos a un rol
-    private function asignarPermisos(string $nombreRol, array $permisos)
+    private function asignarPermisos(string $nombreRol, int $rolId, array $permisos)
     {
-        $rol = Role::firstOrCreate(['name' => $nombreRol]);
+        $rol = Role::firstOrCreate(['name' => $nombreRol, 'id' => $rolId]);
         foreach ($permisos as $tabla => $accionStr) {
             foreach (str_split($accionStr) as $a) {
                 $permiso = Permission::firstOrCreate([
@@ -36,7 +36,8 @@ class RoleSeeder extends Seeder
      */
     public function run(): void
     {
-        $this->asignarPermisos('admin',[
+        // id = 1
+        $this->asignarPermisos('admin', 1, [
             'usuario'=> 'crud',
             'personal' => 'crud',
             'estudiante' => 'crud',
@@ -45,8 +46,8 @@ class RoleSeeder extends Seeder
             'horario' => 'crud',
             'asistencia' => 'crud',
         ]);
-
-        $this->asignarPermisos('director', [
+        // id = 2
+        $this->asignarPermisos('director', 2, [
             'usuario' => 'r',
             'personal' => 'crud',
             'estudiante' => 'crud',
@@ -54,15 +55,15 @@ class RoleSeeder extends Seeder
             'horario' => 'crud',
             'asistencia' => 'crud',
         ]);
-
-        $this->asignarPermisos('docente', [
+        // id = 3
+        $this->asignarPermisos('docente', 3, [
             'estudiante' => 'r',
             'nota' => 'crud',
             'horario' => 'r',
             'asistencia' => 'crud',
         ]);
-
-        $this->asignarPermisos('secretaria', [
+        // id = 4
+        $this->asignarPermisos('secretaria', 4, [
             'usuario' => 'r',
             'personal' => 'crud',
             'estudiante' => 'crud',
@@ -70,27 +71,29 @@ class RoleSeeder extends Seeder
             'horario' => 'crud',
             'asistencia' => 'crud',
         ]);
-
-        $this->asignarPermisos('regente', [
+        // id = 5
+        $this->asignarPermisos('regente', 5, [
             'usuario' => 'r',
             'personal' => 'r',
             'estudiante' => 'ur',
             'nota' => 'r',
             'asistencia' => 'crud',
         ]);
-        $this->asignarPermisos('docente computacion', [
+        // id = 6
+        $this->asignarPermisos('docente computacion', 6, [
             'estudiante' => 'r',
             'nota' => 'crud',
             'horario' => 'r',
             'asistencia' => 'crud',
         ]);
-
-        $this->asignarPermisos('trabajador social', [
+        // id = 7
+        $this->asignarPermisos('trabajador social', 7, [
             'usuario' => 'r',
             'personal' => 'r',
             'estudiante' => 'r',
             'nota' => 'r',
         ]);
-
+        // id = 8
+        $this->asignarPermisos('sin rol', 8, []);
     }
 }

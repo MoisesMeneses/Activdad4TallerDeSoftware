@@ -18,6 +18,9 @@ return new class extends Migration
             $table->string('apell_materno', 50)->nullable();
             $table->unsignedSmallInteger('carga_horaria')->default(0);
             // Horarios libres
+            $table->unsignedBigInteger('rol_id')->default(8);// por defecto sin rol
+            $table->foreign('rol_id')->references('id')->on('roles');
+
             $table->json('horarios_libres')->nullable();
             $table->timestamps();
         });
