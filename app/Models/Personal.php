@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
@@ -22,6 +23,7 @@ class Personal extends Model
         'apell_paterno',
         'apell_materno',
         'carga_horaria',
+        'rol_id',
     ];
 
     public function horarios(): HasMany
@@ -29,14 +31,9 @@ class Personal extends Model
         return $this->hasMany(HorarioPersonal::class);
     }
 
-    public function roles(): BelongsToMany
+    public function rol(): BelongsTo
     {
-        return $this->belongsToMany(
-            Rol::class,
-            'model_has_roles',
-            'model_id',
-            'role_id',
-        );
+        return $this->belongsTo(Rol::class, 'rol_id', 'id');
     }
 
     // Recuperar el usuario asociado al personal
@@ -45,26 +42,6 @@ class Personal extends Model
         return $this->hasOne(User::class, 'personal_ci', 'ci');
     }
 
-    // Obtener el rol del personal
-    public function getRolAttribute(): string
-    {
-        $roles_nombre = [
-            'admin' => 'Administrador',
-            'director' => 'Director',
-            'secretaria' => 'Secretaria(o)',
-            'docente' => 'Docente',
-            'docente computacion' => 'Docente de Computación',
-            'regente' => 'Regente',
-        ];
-        if (!$this->usuario) {
-            return 'Sin Usuario';
-        }
-        $roles = $this->usuario->roles;
-        if ($roles->isEmpty()) {
-            return 'Sin Rol';
-        }
-        return $roles_nombre[$roles->first()->name] ?? $roles->first()->name;
-    }
 
    public function materias()
     {

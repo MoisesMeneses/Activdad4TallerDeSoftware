@@ -28,6 +28,7 @@ class PersonalSeeder extends Seeder
             'apell_paterno' => 'Test',
             'apell_materno' => '',
             'carga_horaria' => 0,
+            'rol_id' => 1,
         ]);
         // Creamos un personal Director
         Personal::create([
@@ -36,6 +37,7 @@ class PersonalSeeder extends Seeder
             'apell_paterno' => 'Test',
             'apell_materno' => '',
             'carga_horaria' => 0,
+            'rol_id' => 2,
         ]);
         // Creamos un personal Docente
         Personal::create([
@@ -44,6 +46,7 @@ class PersonalSeeder extends Seeder
             'apell_paterno' => 'Test',
             'apell_materno' => '',
             'carga_horaria' => 0,
+            'rol_id' => 3,
         ]);
 
         // Creamos un personal Secretaria
@@ -53,6 +56,7 @@ class PersonalSeeder extends Seeder
             'apell_paterno' => 'Test',
             'apell_materno' => '',
             'carga_horaria' => 0,
+            'rol_id' => 4,
         ]);
         // Creamos un personal Regente
         Personal::create([
@@ -61,6 +65,7 @@ class PersonalSeeder extends Seeder
             'apell_paterno' => 'Test',
             'apell_materno' => '',
             'carga_horaria' => 0,
+            'rol_id' => 5,
         ]);
         // Creamos un personal Docente computacion
         Personal::create([
@@ -69,6 +74,7 @@ class PersonalSeeder extends Seeder
             'apell_paterno' => 'Test',
             'apell_materno' => '',
             'carga_horaria' => 0,
+            'rol_id' => 6,
         ]);
          // Creamos un personal Trabajador Social
         Personal::create([
@@ -77,6 +83,7 @@ class PersonalSeeder extends Seeder
             'apell_paterno' => 'Test',
             'apell_materno' => '',
             'carga_horaria' => 0,
+            'rol_id' => 7,
         ]);
     }
 }

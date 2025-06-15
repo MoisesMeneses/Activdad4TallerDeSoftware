@@ -43,7 +43,7 @@
                                 <td class="px-6 py-4 whitespace-nowrap">{{ $docente->nombres }}</td>
                                 <td class="px-6 py-4 whitespace-nowrap">{{ $docente->apell_paterno }}</td>
                                 <td class="px-6 py-4 whitespace-nowrap">{{ $docente->apell_materno }}</td>
-                                <td class="px-6 py-4 whitespace-nowrap">{{ $docente->rol }}</td>
+                                <td class="px-6 py-4 whitespace-nowrap">{{ $docente->rol->nombre }}</td>
                                 <td class="px-6 py-4 whitespace-nowrap">
                                     <div class="flex space-x-2">
                                         <a href="{{ route('docentes.asistencias', $docente->ci) }}" class="text-blue-600 hover:underline mr-3">Ver asistencia</a>
