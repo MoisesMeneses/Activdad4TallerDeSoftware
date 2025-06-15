@@ -16,9 +16,11 @@
                 <div>
                     <span class="font-semibold">Nombre:</span> {{ $ambiente->nombre ?? '-' }}
                 </div>
+                <!--
                 <div class="md:col-span-3">
                     <span class="font-semibold">Descripción:</span> {{ $ambiente->descripcion ?? '-' }}
                 </div>
+                -->
             </div>
         </div>
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
