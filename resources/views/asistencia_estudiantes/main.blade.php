@@ -43,6 +43,11 @@
             Ver Faltas y Permisos
         </a>
 
+        <a href="{{ route('asistencia_estudiantes.atrasos_pdf') }}"
+            class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700">
+            🖨️ Descargar PDF
+        </a>
+
         <table class="min-w-full bg-white shadow border">
             <thead class="bg-red-100">
                 <tr>

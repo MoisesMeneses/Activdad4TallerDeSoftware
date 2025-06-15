@@ -66,6 +66,9 @@ Route::middleware(['auth'])->prefix('/admin')->group(function () {
 
     Route::get('/admin/docentes/{ci}/asistencias', [AsistenciaDocenteController::class, 'index'])
     ->name('docentes.asistencias');
+
+    Route::get('/asistencia_estudiantes/atrasos/pdf', [AsistenciaEstudianteController::class, 'reporteAtrasosPDF'])
+    ->name('asistencia_estudiantes.atrasos_pdf');
     
     Route::get('/notas/seleccionar', [NotaController::class, 'seleccionar'])->name('notas.seleccionar');
     Route::get('/admin/notas/ingresarnotas', [NotaController::class, 'ingresar'])->name('notas.ingresar');

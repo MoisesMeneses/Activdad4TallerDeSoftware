@@ -7,6 +7,8 @@ use App\Models\Curso;
 use App\Models\Estudiante;
 use Illuminate\Http\Request;
 
+use Barryvdh\DomPDF\Facade\Pdf;
+
 class AsistenciaEstudianteController extends Controller
 {
     // Asignacion de permisos para el controlador
@@ -147,4 +149,18 @@ class AsistenciaEstudianteController extends Controller
 
         return view('asistencia_estudiantes.faltas_permisos', compact('asistencias', 'cursos', 'cursoSeleccionado'));
     }
+
+    public function reporteAtrasosPDF()
+    {
+        $asistencias = AsistenciaEstudiante::with('estudiante.curso')
+            ->where('estado', 'Atraso')
+            ->orderBy('fecha', 'desc')
+            ->get();
+
+        $fecha = now()->format('d/m/Y');
+
+        $pdf = Pdf::loadView('reportes.atrasos', compact('asistencias', 'fecha'))->setPaper('A4', 'portrait');
+        return $pdf->download('reporte_atrasos.pdf');
+    }
+
 }
