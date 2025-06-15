@@ -51,8 +51,12 @@ Route::middleware(['auth'])->prefix('/admin')->group(function () {
         return view('usuarios');
     })->middleware(['auth', 'verified'])->name('usuarios');
 
+    Route::get('/asistencia_estudiantes/faltas-permisos', [AsistenciaEstudianteController::class, 'faltasPermisos'])
+        ->name('asistencia_estudiantes.faltaspermisos');
+
     Route::resource('asistencia_estudiantes', AsistenciaEstudianteController::class)
-    ->parameters(['asistencia_estudiantes' => 'asistencia_estudiante']);
+    ->parameters(['asistencia_estudiantes' => 'asistencia_estudiante'])
+    ->except(['show']);
 
     Route::get('/estudiantes-por-curso', [AsistenciaEstudianteController::class, 'getEstudiantesPorCurso'])->name('get.curso.estudiante');
 

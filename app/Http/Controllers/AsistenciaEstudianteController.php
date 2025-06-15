@@ -26,15 +26,24 @@ class AsistenciaEstudianteController extends Controller
         $cursos = Curso::all();
         $cursoSeleccionado = $request->input('curso');
 
-        // Obtener asistencias con el número de atrasos de cada estudiante
-        $asistencias = AsistenciaEstudiante::with('estudiante')
+        $asistencias = AsistenciaEstudiante::with('estudiante.curso')
             ->where('estado', 'Atraso')
             ->when($cursoSeleccionado, function ($query) use ($cursoSeleccionado) {
-            return $query->whereHas('estudiante', function ($q) use ($cursoSeleccionado) {
-                $q->where('curso_id', $cursoSeleccionado);
-            });
-        })
-        ->get();
+                $query->whereHas('estudiante', function ($q) use ($cursoSeleccionado) {
+                    $q->where('curso_id', $cursoSeleccionado);
+                });
+            })
+            ->when($request->filled('estudiante'), function ($query) use ($request) {
+                $query->whereHas('estudiante', function ($q) use ($request) {
+                    $q->where('nombres', 'LIKE', "%{$request->estudiante}%")
+                        ->orWhere('apell_paterno', 'LIKE', "%{$request->estudiante}%")
+                        ->orWhere('apell_materno', 'LIKE', "%{$request->estudiante}%");
+                });
+            })
+            ->when($request->filled('fecha'), function ($query) use ($request) {
+                $query->whereDate('fecha', $request->fecha);
+            })
+            ->get();
 
         return view('asistencia_estudiantes.main', compact('asistencias', 'cursos', 'cursoSeleccionado'));
     }
@@ -120,5 +129,22 @@ class AsistenciaEstudianteController extends Controller
         }
 
         return response()->json($query->get());
+    }
+
+    public function faltasPermisos(Request $request)
+    {
+        $cursos = Curso::all();
+        $cursoSeleccionado = $request->input('curso');
+
+        $asistencias = AsistenciaEstudiante::with('estudiante.curso')
+            ->whereIn('estado', ['Falta', 'Permiso'])
+            ->when($cursoSeleccionado, function ($query) use ($cursoSeleccionado) {
+                return $query->whereHas('estudiante', function ($q) use ($cursoSeleccionado) {
+                    $q->where('curso_id', $cursoSeleccionado);
+                });
+            })
+            ->get();
+
+        return view('asistencia_estudiantes.faltas_permisos', compact('asistencias', 'cursos', 'cursoSeleccionado'));
     }
 }

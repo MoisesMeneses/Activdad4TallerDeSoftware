@@ -36,7 +36,15 @@
             <!-- Motivo (opcional) -->
             <div>
                 <label class="font-bold">Motivo:</label>
-                <input type="text" name="motivo" value="{{ old('motivo', $asistencia->motivo) }}" class="w-full border rounded px-3 py-2">
+                <select name="motivo" class="w-full border rounded px-3 py-2">
+                    <option value="">Seleccione un motivo (Opcional)</option>
+                    <option value="Tráfico">Tráfico</option>
+                    <option value="Enfermedad">Enfermedad</option>
+                    <option value="Problemas familiares">Problemas familiares</option>
+                    <option value="Cita médica">Cita médica</option>
+                    <option value="Clima">Clima</option>
+                    <option value="Otros">Otros</option>
+                </select>
             </div>
 
             <!-- Observación -->
