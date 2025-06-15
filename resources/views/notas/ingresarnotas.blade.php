@@ -20,7 +20,7 @@
         @if(isset($estudiantes) && $estudiantes->isNotEmpty())
             <form action="{{ route('notas.guardar') }}" method="POST">
                 @csrf
-                <input type="hidden" name="id_materia" value="{{ $materia->id }}">
+                <input type="hidden" name="materia_id" value="{{ $materia->id }}">
                 <input type="hidden" name="curso_id" value="{{ $curso->id }}">
 
                 <div class="mb-4">
@@ -44,8 +44,8 @@
                             <tr class="border-t">
                                 <td class="py-2 px-4">{{ $estudiante->nombres }} {{ $estudiante->apell_paterno }}</td>
                                 <td class="py-2 px-4">
-                                    <input type="number" name="notas[{{ $estudiante->id }}]" required 
-                                           class="w-full border rounded px-3 py-2" min="1" max="100">
+                                    <input type="number" name="notas[{{ $estudiante->id }}]" 
+                                           class="w-full border rounded px-3 py-2" min="0" max="100">
                                 </td>
                             </tr>
                         @endforeach

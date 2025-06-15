@@ -85,7 +85,7 @@ class NotaController extends Controller
     public function guardar(Request $request)
     {
         $request->validate([
-            'id_materia' => 'required|exists:materias,id',
+            'materia_id' => 'required|exists:materias,id',
             'curso_id' => 'required|exists:cursos,id',
             'trimestre' => 'required|in:1,2,3',
             'notas' => 'required|array',
@@ -96,8 +96,8 @@ class NotaController extends Controller
         foreach ($request->notas as $id_estudiante => $puntaje) {
             Nota::updateOrCreate(
                 [
-                    'id_estudiante' => $id_estudiante,
-                    'id_materia' => $request->id_materia,
+                    'estudiante_id' => $id_estudiante,
+                    'materia_id' => $request->id_materia,
                     'trimestre' => $trimestre
                 ],
                 [
@@ -122,7 +122,7 @@ class NotaController extends Controller
         $materias = collect();
 
         if ($request->id_estudiante) {
-            $notas = Nota::where('id_estudiante', $request->id_estudiante)->get()->groupBy('id_materia');
+            $notas = Nota::where('estudiante_id', $request->id_estudiante)->get()->groupBy('materia_id');
             $materias = Materia::whereIn('id', $notas->keys())->get();
         }
 

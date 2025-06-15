@@ -16,8 +16,8 @@ class CreateNotasTable extends Migration
             $table->unsignedBigInteger('estudiante_id');
             $table->foreign('estudiante_id')->references('id')->on('estudiantes')->onDelete('cascade');
 
-            $table->unsignedBigInteger('asignatura_id');
-            $table->foreign('asignatura_id')->references('id')->on('asignacion_curso_materia')->onDelete('cascade');
+            //$table->unsignedBigInteger('asignatura_id');
+            //$table->foreign('asignatura_id')->references('id')->on('asignacion_curso_materia')->onDelete('cascade');
 
             // Comentarios
             $table->string('comentarios', 255)->nullable();
