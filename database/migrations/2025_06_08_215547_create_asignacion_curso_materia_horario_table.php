@@ -15,6 +15,10 @@ return new class extends Migration
             $table->id();
             $table->foreignId('curso_id')->constrained();
             $table->foreignId('materia_id')->constrained();
+            $table->year('gestion')->default(now()->year);
+        
+            $table->string('docente_ci', 20)->nullable();
+            $table->foreign('docente_ci')->references('ci')->on('personal')->onDelete('set null');
             //$table->unsignedTinyInteger('dia_semana')->nullable();
             //$table->time('hora_inicio')->nullable();
             //$table->time('hora_fin')->nullable();
