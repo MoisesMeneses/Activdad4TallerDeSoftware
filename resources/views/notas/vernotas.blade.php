@@ -5,7 +5,7 @@
 
     <div class="max-w-6xl mx-auto mt-8 bg-white shadow-md p-6 rounded">
         <!-- Filtros -->
-        <form method="GET" action="{{ route('notas.vernotas') }}">
+        <form method="GET" action="{{ route('vernotas') }}">
             <div class="grid grid-cols-2 gap-4 mb-4">
                 <!-- Filtrador de curso -->
                 <div>
@@ -14,7 +14,7 @@
                         <option value="">Seleccione un curso</option>
                         @foreach ($cursos as $curso)
                             <option value="{{ $curso->id }}" {{ request()->curso_id == $curso->id ? 'selected' : '' }}>
-                                {{ $curso->grado }} - {{ $curso->paralelo }}
+                                {{ $curso->nombre }}
                             </option>
                         @endforeach
                     </select>
