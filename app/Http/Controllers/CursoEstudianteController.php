@@ -46,7 +46,7 @@ class CursoEstudianteController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(UpdateEstudianteRequest $request, Curso $curso)
+    public function store(StoreEstudianteRequest $request, Curso $curso)
     {
         $datos = $request->validated();
         //return $datos;

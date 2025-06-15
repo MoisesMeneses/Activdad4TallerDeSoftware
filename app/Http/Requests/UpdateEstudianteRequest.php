@@ -26,8 +26,8 @@ class UpdateEstudianteRequest extends FormRequest
             'nombres' => 'required|string|max:100',
             'apell_paterno' => 'string|max:50|nullable',
             'apell_materno' => 'string|max:50|nullable',
-            'nombre_tutor' => 'required|string|max:100|nullable',
-            'telefono_tutor' => 'required|string|max:20|nullable',
+            'nombre_tutor' => 'string|max:100|nullable',
+            'telefono_tutor' => 'string|max:20|nullable',
         ];
     }
 }
