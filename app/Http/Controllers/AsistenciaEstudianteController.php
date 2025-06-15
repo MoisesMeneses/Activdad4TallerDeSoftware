@@ -69,9 +69,9 @@ class AsistenciaEstudianteController extends Controller
         return redirect()->route('asistencia_estudiantes.index')->with('success', 'Registro de atraso agregado.');
     }
 
-    public function edit(AsistenciaEstudiante $asistencia)
+    public function edit(AsistenciaEstudiante $asistencia_estudiante)
     {
-        return view('asistencia_estudiantes.edit', compact('asistencia'));
+        return view('asistencia_estudiantes.edit', ['asistencia' => $asistencia_estudiante]);
     }
 
     public function update(Request $request, AsistenciaEstudiante $asistencia)

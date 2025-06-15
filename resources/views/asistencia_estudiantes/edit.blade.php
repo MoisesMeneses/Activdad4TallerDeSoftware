@@ -4,7 +4,7 @@
     </x-slot>
 
     <div class="max-w-xl mx-auto mt-8 bg-white shadow-md p-6 rounded">
-        <form action="{{ route('asistencia_estudiantes.update', $asistencia) }}" method="POST"></form>
+        <form action="{{ route('asistencia_estudiantes.update', $asistencia) }}" method="POST">
             @csrf
             @method('PUT')
 
