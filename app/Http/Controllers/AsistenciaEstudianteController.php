@@ -74,7 +74,7 @@ class AsistenciaEstudianteController extends Controller
         return view('asistencia_estudiantes.edit', ['asistencia' => $asistencia_estudiante]);
     }
 
-    public function update(Request $request, AsistenciaEstudiante $asistencia)
+    public function update(Request $request, AsistenciaEstudiante $asistencia_estudiante)
     {
         $datos = $request->validate([
             'estado' => 'required|in:Falta,Atraso,Permiso',
@@ -83,7 +83,7 @@ class AsistenciaEstudianteController extends Controller
             'observacion' => 'nullable|string|max:255',
         ]);
 
-        $asistencia->update($datos);
+        $asistencia_estudiante->update($datos);
         return redirect()->route('asistencia_estudiantes.index')->with('success', 'Registro actualizado.');
     }
 
