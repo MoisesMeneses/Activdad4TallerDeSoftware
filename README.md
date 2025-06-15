@@ -12,4 +12,5 @@
 
 
 # Pendientes
-- [ ] En la lista de docentes, tambien se muestra los demas roles
+- [ ] Los DOCENTES pueden tener varias ASIGNATURAS
+- [ ] Las asignaturas tienen gestiones(años)
