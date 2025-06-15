@@ -78,7 +78,7 @@ function cargarEstudiantes(cursoId, searchTerm) {
     const selectEstudiantes = document.getElementById('estudiantes');
     selectEstudiantes.innerHTML = '<option value="">Cargando...</option>';
 
-    fetch(`http://localhost/proyecto_escuela/public/admin/estudiantes-por-curso?curso=${cursoId}&search=${searchTerm}`)
+    fetch(`{{ route('get.curso.estudiante') }}?curso=${cursoId}&search=${searchTerm}`)
         .then(response => {
             if (!response.ok) throw new Error('Error en la solicitud AJAX');
             return response.json();
