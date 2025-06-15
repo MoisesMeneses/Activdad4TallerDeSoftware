@@ -38,7 +38,8 @@ class DocenteController extends Controller
      */
     public function create()
     {
-        return view('docentes.create');
+        $roles = \App\Models\Rol::all();
+        return view('docentes.create', compact('roles'));
     }
 
     /**
@@ -53,6 +54,7 @@ class DocenteController extends Controller
             'apell_materno' => 'required|string|max:255',
             'carga_horaria' => 'nullable|integer',
             'horarios_libres' => 'nullable|string',
+            'rol_id' => 'required|exists:roles,id',
         ]);
 
         Personal::create($datos);
@@ -65,7 +67,8 @@ class DocenteController extends Controller
    public function edit($ci)
     {
         $docente = Personal::where('ci', $ci)->firstOrFail();
-        return view('docentes.edit', compact('docente'));
+        $roles = \App\Models\Rol::all();
+        return view('docentes.edit', compact('docente', 'roles'));
     }
     /**
      * Actualizar la información de un docente.
@@ -80,6 +83,7 @@ class DocenteController extends Controller
         'apell_materno' => 'required|string|max:255',
         'carga_horaria' => 'nullable|integer',
         'horarios_libres' => 'nullable|string',
+        'rol_id' => 'required|exists:roles,id',
     ]);
 
     $docente->update($datos);

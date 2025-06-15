@@ -54,11 +54,25 @@
             @enderror
         </div>
 
+        <div>
+            <label for="rol_id">Rol</label>
+            <select id="rol_id" name="rol_id" class="w-full border rounded px-2 py-1">
+                @foreach($roles as $rol)
+                    <option value="{{ $rol->id }}" {{ old('rol_id', $docente->rol_id ?? 8) == $rol->id ? 'selected' : '' }}>
+                        {{ ucfirst($rol->name) }}
+                    </option>
+                @endforeach
+            </select>
+            @error('rol_id')
+                <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+            @enderror
+        </div>
+
         <div class="flex justify-start space-x-2 mt-4">
-            <button type="submit" class="bg-gray-200 uppercase border border-gray-400 px-2 py-2">
+            <button type="submit" class="bg-blue-600 text-white uppercase border border-blue-700 px-4 py-2 rounded hover:bg-blue-700 transition">
                 Guardar cambios
             </button>
-            <a href="{{ route('docentes.index') }}" class="bg-gray-200 uppercase border border-gray-400 px-2 py-2">
+            <a href="{{ route('docentes.index') }}" class="bg-gray-300 uppercase border border-gray-400 px-4 py-2 rounded hover:bg-gray-400 transition">
                 Cancelar
             </a>
         </div>
