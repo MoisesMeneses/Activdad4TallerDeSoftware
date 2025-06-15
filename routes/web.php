@@ -51,7 +51,8 @@ Route::middleware(['auth'])->prefix('/admin')->group(function () {
         return view('usuarios');
     })->middleware(['auth', 'verified'])->name('usuarios');
 
-    Route::resource('asistencia_estudiantes', AsistenciaEstudianteController::class);
+    Route::resource('asistencia_estudiantes', AsistenciaEstudianteController::class)
+    ->parameters(['asistencia_estudiantes' => 'asistencia_estudiante']);
 
     Route::get('/estudiantes-por-curso', [AsistenciaEstudianteController::class, 'getEstudiantesPorCurso']);
 
