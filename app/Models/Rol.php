@@ -17,7 +17,9 @@ class Rol extends \Spatie\Permission\Models\Role
             'docente' => 'Docente',
             'secretaria' => 'Secretaria',
             'docente computacion' => 'Docente de Computación',
+            'trabajador social' => 'Trabajador(a) Social',
             'regente' => 'Regente',
+            'sin rol' => 'Sin cargo',
         ];
         // Retornar de acuerdo al valor
         return $valores[$this->name] ?? $this->name;
