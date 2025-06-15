@@ -163,4 +163,17 @@ class AsistenciaEstudianteController extends Controller
         return $pdf->download('reporte_atrasos.pdf');
     }
 
+    public function reporteFaltasPermisosPDF()
+    {
+        $asistencias = AsistenciaEstudiante::with('estudiante.curso')
+            ->whereIn('estado', ['Falta', 'Permiso'])
+            ->orderBy('fecha', 'desc')
+            ->get();
+
+        $fecha = now()->format('d/m/Y');
+
+        $pdf = Pdf::loadView('reportes.faltas_permisos', compact('asistencias', 'fecha'))->setPaper('A4', 'portrait');
+        return $pdf->download('reporte_faltas_permisos.pdf');
+    }
+
 }

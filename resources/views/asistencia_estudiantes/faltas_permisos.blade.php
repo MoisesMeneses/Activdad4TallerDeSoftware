@@ -36,11 +36,17 @@
 
     </form>
 
-    <div class="mb-6">
-        <a href="{{ route('asistencia_estudiantes.index') }}" class="bg-gray-300 px-4 py-2 rounded border border-black">
-            ← Volver a Atrasos
-        </a>
-    </div>
+   <div class="flex gap-x-4 mb-6">
+    <a href="{{ route('asistencia_estudiantes.faltaspermisos_pdf') }}"
+       class="bg-red-700 text-white px-4 py-2 rounded hover:bg-green-800 inline-block">
+       📄 Descargar PDF
+    </a>
+
+    <a href="{{ route('asistencia_estudiantes.index') }}"
+       class="bg-gray-300 px-4 py-2 rounded border border-black inline-block">
+       ← Volver a Atrasos
+    </a>
+</div>
 
         <table class="min-w-full bg-white shadow border">
             <thead class="bg-red-100">
