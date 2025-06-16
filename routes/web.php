@@ -76,6 +76,8 @@ Route::middleware(['auth'])->prefix('/admin')->group(function () {
 
     Route::get('/reporte/estudiantes/pdf', [CursoEstudianteController::class, 'generarReportePDF'])
     ->name('reporte.estudiantes.pdf');
+
+    Route::get('/notas/pdf/{id_estudiante}', [NotaController::class, 'exportarPDF'])->name('notas.pdf');
     
     //RUTAS NOTAS
     Route::get('/notas/seleccionar', [NotaController::class, 'seleccionar'])->name('notas.seleccionar');

@@ -35,9 +35,16 @@
         </form>
 
         @if ($materias->isNotEmpty())
-            <h3 class="text-xl font-bold mt-4">
-                Notas de {{ $estudianteSeleccionado->nombres ?? 'Estudiante' }} {{ $estudianteSeleccionado->apell_paterno ?? '' }}
-            </h3>
+            <div class="flex justify-between items-center mt-4">
+                <h3 class="text-xl font-bold">
+                    Notas de {{ $estudianteSeleccionado->nombres ?? 'Estudiante' }} {{ $estudianteSeleccionado->apell_paterno ?? '' }}
+                </h3>
+
+                <a href="{{ route('notas.pdf', ['id_estudiante' => $estudianteSeleccionado->id]) }}"
+                   class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded">
+                   📄 Exportar PDF
+                </a>
+            </div>
 
             <table class="min-w-full bg-white shadow border mt-4">
                 <thead class="bg-gray-100">

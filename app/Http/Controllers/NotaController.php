@@ -171,4 +171,25 @@ class NotaController extends Controller
             'estudianteSeleccionado'
         ));
     }
+
+    public function exportarPDF($id_estudiante)
+    {
+        $estudiante = Estudiante::findOrFail($id_estudiante);
+
+        $materias = \App\Models\pivot\AsignacionCursoMateria::with('materia')
+            ->where('curso_id', $estudiante->curso_id)
+            ->get();
+
+        $notas = \App\Models\Nota::where('estudiante_id', $estudiante->id)
+            ->get()
+            ->groupBy('asignatura_id');
+
+        $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('reportes.pdf', [
+            'estudiante' => $estudiante,
+            'materias' => $materias,
+            'notas' => $notas,
+        ]);
+
+        return $pdf->stream("Libreta_{$estudiante->nombres}_{$estudiante->apell_paterno}.pdf");
+    }
 }
