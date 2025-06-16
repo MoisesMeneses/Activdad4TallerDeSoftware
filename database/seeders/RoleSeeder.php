@@ -45,6 +45,7 @@ class RoleSeeder extends Seeder
             'nota' => 'crud',
             'horario' => 'crud',
             'asistencia' => 'crud',
+            'curso' => 'crud',
         ]);
         // id = 2
         $this->asignarPermisos('director', 2, [
@@ -54,6 +55,7 @@ class RoleSeeder extends Seeder
             'nota' => 'r',
             'horario' => 'crud',
             'asistencia' => 'crud',
+            'curso' => 'crud',
         ]);
         // id = 3
         $this->asignarPermisos('docente', 3, [
@@ -70,6 +72,7 @@ class RoleSeeder extends Seeder
             'inventario' => 'crud',
             'horario' => 'crud',
             'asistencia' => 'crud',
+            'curso' => 'crud',
         ]);
         // id = 5
         $this->asignarPermisos('regente', 5, [
@@ -78,6 +81,7 @@ class RoleSeeder extends Seeder
             'estudiante' => 'ur',
             'nota' => 'r',
             'asistencia' => 'crud',
+            'horario' => 'r',	
         ]);
         // id = 6
         $this->asignarPermisos('docente computacion', 6, [
@@ -92,6 +96,7 @@ class RoleSeeder extends Seeder
             'personal' => 'r',
             'estudiante' => 'r',
             'nota' => 'r',
+            'curso' => 'r',
         ]);
         // id = 8
         $this->asignarPermisos('sin rol', 8, []);

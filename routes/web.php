@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\AmbienteInventarioController;
+use App\Http\Controllers\AsignaturaController;
+use App\Http\Controllers\CursoController;
 use App\Http\Controllers\CursoEstudianteController;
 use App\Http\Controllers\CursoHorarioController;
 use App\Http\Controllers\CursoInventarioController;
@@ -111,6 +113,19 @@ Route::prefix('dashboard')->group(function(){
     Route::get('ambiente/inventario', [AmbienteInventarioController::class, 'cursos'])->name('ambiente.inventario.lista_cursos');
 });
 
+// Ruta para los  cursos
+Route::resource('curso', CursoController::class);
+
+// Ruta para asignaturas con nombres personalizados
+Route::controller(AsignaturaController::class)
+    ->prefix('asignaturas')
+    ->as('curso.asignatura.')
+    ->group(function () {
+        Route::get('/{asignacionCursoMateria}', 'show')->name('show');
+        Route::get('/{asignacionCursoMateria}/docente', 'docente')->name('docente');
+        Route::put('/{asignacionCursoMateria}/docente', 'update')->name('asignar_docente');
+        Route::delete('/{asignacionCursoMateria}/docente', 'destroy')->name('destroy');
+    });
 // Rutas para notas
 /*
 Route::middleware(['auth'])->controller(NotaController::class)->prefix('/notas')->group(function () {

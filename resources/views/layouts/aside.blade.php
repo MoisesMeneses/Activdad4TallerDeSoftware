@@ -88,6 +88,13 @@
             </x-nav-link>
             @endcan
 
+            @can('ver curso')
+            <x-nav-link :href="route('curso.index')" :active="request()->routeIs('curso.*')"
+                icon="icon-[mdi--school]">
+                {{ __('Cursos') }}
+            </x-nav-link>
+            @endcan
+
         </nav>
     </div>
 
