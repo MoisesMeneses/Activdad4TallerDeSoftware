@@ -59,7 +59,7 @@ class AsignaturaController extends Controller
         $asignatura->update([
             'docente_ci' => $request->input('docente_ci'),
         ]);
-        return redirect()->route('curso.asignatura.show', $asignacionCursoMateria)
+        return redirect()->route('curso.show', $asignatura->curso)
             ->with('success', 'Docente asignado correctamente.');
     }
 

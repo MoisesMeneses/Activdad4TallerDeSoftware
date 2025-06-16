@@ -48,7 +48,7 @@
                         Eliminar
                     </button>
                 </form>
-                <a href="{{ route('curso.show', $asignatura->curso) }}" class="px-4 py-2 bg-gray-600 text-white rounded hover:bg-gray-700 font-semibold text-sm">Cancelar</a>
+                <a href="{{ route('curso.show', $asignatura->curso) }}" class="px-4 py-2 bg-gray-600 text-white rounded hover:bg-gray-700 font-semibold text-sm">Volver a la lista</a>
             </div>
         </div>
     </div>
