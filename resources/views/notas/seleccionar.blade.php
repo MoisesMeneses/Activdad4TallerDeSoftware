@@ -4,13 +4,13 @@
     </x-slot>
 
     <div class="max-w-xl mx-auto mt-8 bg-white shadow-md p-6 rounded">
-        <!-- Mensaje de error si el docente no tiene materias asignadas -->
-        @if(isset($materias) && $materias->isEmpty())
+
+        @if ($materias->isEmpty() || $cursos->isEmpty())
             <div class="bg-yellow-500 text-white p-3 rounded mb-4">
-                Usted no tiene materias asignadas.
+                {{ session('error') ?? 'Usted no tiene asignaciones registradas.' }}
             </div>
         @else
-             <form action="{{ route('notas.ingresar') }}" method="GET">
+            <form action="{{ route('notas.ingresar') }}" method="GET">
                 @csrf
 
                 <!-- Selección de materia -->
@@ -27,16 +27,17 @@
                 <div class="mb-4">
                     <label class="font-bold">Curso:</label>
                     <select name="curso_id" required class="w-full border rounded px-3 py-2">
-                    @foreach ($cursos as $curso)
-                    <option value="{{ $curso->id }}">{{ $curso->grado }} - {{ $curso->paralelo }}</option>
-                    @endforeach
+                        @foreach ($cursos as $curso)
+                            <option value="{{ $curso->id }}">{{ $curso->grado }} - {{ $curso->paralelo }}</option>
+                        @endforeach
                     </select>
                 </div>
 
-                
-
-                <button type="submit" class="bg-green-700 text-white px-4 py-2 rounded">Aceptar</button>
+                <button type="submit" class="bg-green-700 text-white px-4 py-2 rounded">
+                    Aceptar
+                </button>
             </form>
         @endif
+
     </div>
 </x-app-layout>

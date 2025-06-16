@@ -4,10 +4,10 @@
     </x-slot>
 
     <div class="max-w-6xl mx-auto mt-8 bg-white shadow-md p-6 rounded">
+
         <!-- Filtros -->
         <form method="GET" action="{{ route('vernotas') }}">
             <div class="grid grid-cols-2 gap-4 mb-4">
-                <!-- Filtrador de curso -->
                 <div>
                     <label class="font-bold">Curso:</label>
                     <select name="curso_id" class="w-full border rounded px-3 py-2" onchange="this.form.submit()">
@@ -20,7 +20,6 @@
                     </select>
                 </div>
 
-                <!-- Filtrador de estudiante (solo se muestra si hay un curso seleccionado) -->
                 <div>
                     <label class="font-bold">Estudiante:</label>
                     <select name="id_estudiante" class="w-full border rounded px-3 py-2" onchange="this.form.submit()">
@@ -35,9 +34,10 @@
             </div>
         </form>
 
-        <!-- Reporte de notas -->
-        @if ($notas->isNotEmpty())
-            <h3 class="text-xl font-bold mt-4">Notas de {{ $materias->first()->nombre }}</h3>
+        @if ($materias->isNotEmpty())
+            <h3 class="text-xl font-bold mt-4">
+                Notas de {{ $estudianteSeleccionado->nombres ?? 'Estudiante' }} {{ $estudianteSeleccionado->apell_paterno ?? '' }}
+            </h3>
 
             <table class="min-w-full bg-white shadow border mt-4">
                 <thead class="bg-gray-100">
@@ -50,17 +50,50 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach ($materias as $materia)
+                    @foreach ($materias as $asignacion)
                         <tr>
-                            <td class="py-2 px-4 font-bold">{{ $materia->nombre }}</td>
-                            <td class="py-2 px-4">{{ $notas[$materia->id]->where('trimestre', 1)->first()->puntaje ?? '-' }}</td>
-                            <td class="py-2 px-4">{{ $notas[$materia->id]->where('trimestre', 2)->first()->puntaje ?? '-' }}</td>
-                            <td class="py-2 px-4">{{ $notas[$materia->id]->where('trimestre', 3)->first()->puntaje ?? '-' }}</td>
-                            <td class="py-2 px-4 font-bold">{{ $notas[$materia->id]->sum('puntaje') }}</td>
+                            <td class="py-2 px-4 font-bold">{{ $asignacion->materia->nombre }}</td>
+
+                            <td class="py-2 px-4">
+                                @if (isset($notas[$asignacion->id]))
+                                    {{ $notas[$asignacion->id]->where('trimestre', 1)->first()?->puntaje ?? '-' }}
+                                @else
+                                    -
+                                @endif
+                            </td>
+
+                            <td class="py-2 px-4">
+                                @if (isset($notas[$asignacion->id]))
+                                    {{ $notas[$asignacion->id]->where('trimestre', 2)->first()?->puntaje ?? '-' }}
+                                @else
+                                    -
+                                @endif
+                            </td>
+
+                            <td class="py-2 px-4">
+                                @if (isset($notas[$asignacion->id]))
+                                    {{ $notas[$asignacion->id]->where('trimestre', 3)->first()?->puntaje ?? '-' }}
+                                @else
+                                    -
+                                @endif
+                            </td>
+
+                            <td class="py-2 px-4 font-bold">
+                                @if (isset($notas[$asignacion->id]))
+                                    {{ $notas[$asignacion->id]->sum('puntaje') }}
+                                @else
+                                    -
+                                @endif
+                            </td>
                         </tr>
                     @endforeach
                 </tbody>
             </table>
+        @elseif (request()->id_estudiante)
+            <div class="bg-yellow-200 text-yellow-800 p-4 rounded mt-4">
+                Este estudiante aún no tiene notas registradas.
+            </div>
         @endif
+
     </div>
 </x-app-layout>
