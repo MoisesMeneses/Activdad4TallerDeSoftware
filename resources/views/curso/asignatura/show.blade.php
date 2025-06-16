@@ -1,6 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="text-2xl font-bold text-gray-800">Detalle de la Asignatura</h2>
+        <h2>Detalle de la Asignatura</h2>
     </x-slot>
 
     <div class="py-8">
