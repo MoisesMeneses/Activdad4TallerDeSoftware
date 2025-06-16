@@ -11,7 +11,6 @@
                 @include('estudiantes.partials.search-form')
             </section>
             <!-- Boton para crear un nuevo estudiante -->
-
             <main>
                 <!-- Comprobar si la variable $estudiantes está definida -->
                 @if ($estudiantes == null || $estudiantes->isEmpty())
@@ -19,7 +18,7 @@
                         <p>Seleccione un curso para ver los estudiantes.</p>
                     </div>
                 @else
-                    <div class="flex justify-start mb-4">
+                    <div class="flex justify-between items-center mb-4">
 
                         @can('crear estudiante')
                         <a href="{{ route('curso.estudiantes.create', $curso->id) }}"
@@ -27,6 +26,11 @@
                             Añadir Estudiante al Curso
                         </a>
                         @endcan
+
+                        <a href="{{ route('reporte.estudiantes.pdf') }}"
+                            class="bg-red-700 text-white px-4 py-2 rounded hover:bg-green-800 mb-4 inline-block">
+                            📄 Descargar PDF
+                        </a>
 
                         <!-- Mostar mensajes de insertar, actualizar o eliminar -->
                         @if (session('success'))

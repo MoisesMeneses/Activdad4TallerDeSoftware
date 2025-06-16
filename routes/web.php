@@ -73,6 +73,9 @@ Route::middleware(['auth'])->prefix('/admin')->group(function () {
 
     Route::get('/asistencia_estudiantes/faltas-permisos/pdf', [AsistenciaEstudianteController::class, 'reporteFaltasPermisosPDF'])
     ->name('asistencia_estudiantes.faltaspermisos_pdf');
+
+    Route::get('/reporte/estudiantes/pdf', [CursoEstudianteController::class, 'generarReportePDF'])
+    ->name('reporte.estudiantes.pdf');
     
     //RUTAS NOTAS
     Route::get('/notas/seleccionar', [NotaController::class, 'seleccionar'])->name('notas.seleccionar');

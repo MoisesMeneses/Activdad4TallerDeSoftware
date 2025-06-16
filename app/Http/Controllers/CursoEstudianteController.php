@@ -7,6 +7,8 @@ use App\Http\Requests\UpdateEstudianteRequest;
 use App\Models\Curso;
 use App\Models\Estudiante;
 use Illuminate\Http\Request;
+use Barryvdh\DomPDF\Facade\Pdf;
+
 
 class CursoEstudianteController extends Controller
 {
@@ -89,5 +91,16 @@ class CursoEstudianteController extends Controller
         $estudiante->delete();
         return redirect()->route('curso.estudiantes.index', $curso)
             ->with('success', 'Estudiante eliminado correctamente.');
+    }
+
+    public function generarReportePDF()
+    {
+        $estudiantes = Estudiante::with('curso')->get();
+        $fecha = now()->format('d/m/Y');
+
+        $pdf = Pdf::loadView('reportes.estudiantes', compact('estudiantes', 'fecha'))
+            ->setPaper('A4', 'portrait');
+
+        return $pdf->download('reporte_estudiantes.pdf');
     }
 }
