@@ -16,6 +16,10 @@
                 <div>
                     <span class="font-semibold">Nombre:</span> {{ $ambiente->nombre ?? '-' }}
                 </div>
+                <a href="{{ route('reporte.inventario.pdf', ['ambiente_id' => $ambiente->id]) }}"
+                    class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded inline-block">
+                    📄 Exportar PDF
+                </a>
                 <!--
                 <div class="md:col-span-3">
                     <span class="font-semibold">Descripción:</span> {{ $ambiente->descripcion ?? '-' }}

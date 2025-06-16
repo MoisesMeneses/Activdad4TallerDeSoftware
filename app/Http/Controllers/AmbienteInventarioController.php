@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Ambiente;
 use App\Models\Inventario;
 use Illuminate\Http\Request;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class AmbienteInventarioController extends Controller
 {
@@ -90,5 +91,15 @@ class AmbienteInventarioController extends Controller
 
         return redirect()->route('ambiente.inventario.index', $ambiente)
                          ->with('success', 'Inventario eliminado correctamente.');
+    }
+
+    public function exportarPDF($ambiente_id)
+    {
+        $ambiente = Ambiente::findOrFail($ambiente_id);
+        $items = Inventario::where('ambiente_id', $ambiente->id)->get();
+
+        $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('reportes.reporteinventario', compact('items', 'ambiente'));
+
+        return $pdf->stream('Reporte_Inventario_' . $ambiente->codigo . '.pdf');
     }
 }
