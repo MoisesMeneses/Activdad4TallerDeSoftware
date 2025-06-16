@@ -47,4 +47,9 @@ class Personal extends Model
     {
         return $this->belongsToMany(Materia::class, 'materia_personal', 'ci_personal', 'id_materia');
     }
+
+    public function getNombreCompletoAttribute(): string
+    {
+        return $this->nombres . ' ' . $this->apell_paterno . ' ' . $this->apell_materno;
+    }
 }

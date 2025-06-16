@@ -4,6 +4,7 @@ namespace App\Models\pivot;
 
 use App\Models\Horario;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\Pivot;
 
 class AsignacionCursoMateria extends Pivot
@@ -12,7 +13,7 @@ class AsignacionCursoMateria extends Pivot
     // Mostrar dia_semana como literal en lugar de numero
 
     protected $appends = [
-        'materia_nombre',
+        //'materia_nombre',
     ];
 
     protected $hidden = [
@@ -45,10 +46,13 @@ class AsignacionCursoMateria extends Pivot
         return $this->hasMany(\App\Models\Nota::class, 'asignatura_id');
     }
 
-    public function getMateriaNombreAttribute()
+
+
+    // Relacion con Docente
+    // Un docente puede tener varias asignaciones de curso materia
+    // Una asignacion de curso materia pertenece a un docente
+    public function docente()
     {
-        return $this->materia->nombre;
+        return $this->belongsTo(\App\Models\Personal::class, 'docente_ci', 'ci');
     }
-
-
 }
