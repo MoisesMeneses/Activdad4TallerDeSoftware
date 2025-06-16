@@ -8,7 +8,7 @@
         <div class=" mx-auto px-4">
             <!-- Mensajes success y error -->
             @if (session('success'))
-                <div class="mb-4 text-sm text-gray-50 bg-green-500">
+                <div class="mb-4 text-sm text-gray-50 bg-green-500 font-bold">
                     {{ session('success') }}
                 </div>
             @endif
@@ -18,6 +18,11 @@
                 </div>
             @endif
             <h3 class="text-lg font-semibold mb-4">Asignaturas del Curso</h3>
+            <!-- Boton para agregar una nueva asignatura -->
+            <div class="mb-4">
+                <a href="{{ route('curso.asignatura.create', $curso) }}"
+                    class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 font-semibold">Agregar Asignatura</a>
+            </div>
             <ul class="grid md:grid-cols-2 gap-x-4 gap-y-4">
                 @forelse($curso->asignaturas as $asignatura)
                     <li class="h-full flex">

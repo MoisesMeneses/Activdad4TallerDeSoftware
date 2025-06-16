@@ -10,6 +10,31 @@ class CursoController extends Controller
     /**
      * Display a listing of the resource.
      */
+    public function createAsignatura(Curso $curso)
+    {
+        // Mostrar formulario para asignar asignatura a un curso
+        $materias = \App\Models\Materia::all();
+        return view('curso.asignatura.create', compact('curso', 'materias'));
+    }
+
+    public function storeAsignatura(Request $request, Curso $curso)
+    {
+        // Validar y almacenar la asignatura en el curso
+        $data = $request->validate([
+            'materia_id' => 'required|exists:materias,id',
+            'docente_ci' => 'nullable|exists:personal,ci',
+        ]);
+
+        // Asignar la materia al curso
+        $asignacion = $curso->asignaturas()->create([
+            'materia_id' => $data['materia_id'],
+            // Docente puede ser nulo si no se asigna
+            'docente_ci' => $data['docente_ci'] ?? null,
+        ]);
+
+        return redirect()->route('curso.show', $curso)->with('success', 'Asignatura agregada correctamente.');
+    }
+
     public function index()
     {
         // Contar total de asignaturas y asignaturas sin docente

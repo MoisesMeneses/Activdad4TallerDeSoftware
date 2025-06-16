@@ -117,6 +117,11 @@ Route::prefix('dashboard')->group(function(){
 Route::resource('curso', CursoController::class);
 
 // Ruta para asignaturas con nombres personalizados
+Route::get('/curso/{curso}/asignatura/asignar', [CursoController::class, 'createAsignatura'])
+    ->name('curso.asignatura.create');
+
+Route::post('/curso/{curso}/asignatura', [CursoController::class, 'storeAsignatura'])
+    ->name('curso.asignatura.store');
 Route::controller(AsignaturaController::class)
     ->prefix('asignaturas')
     ->as('curso.asignatura.')
