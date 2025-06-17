@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AsistenciaDocente;
 use App\Models\Personal;
 use Illuminate\Http\Request;
 

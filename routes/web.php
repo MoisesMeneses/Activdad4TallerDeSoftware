@@ -15,6 +15,7 @@ use App\Http\Controllers\HorarioController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\NotaController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AsistenciaController;
 
 /*
 |--------------------------------------------------------------------------
@@ -59,6 +60,9 @@ Route::middleware(['auth'])->prefix('/admin')->group(function () {
     Route::resource('asistencia_estudiantes', AsistenciaEstudianteController::class)
     ->parameters(['asistencia_estudiantes' => 'asistencia_estudiante'])
     ->except(['show']);
+
+    Route::post('/asistencias/entrada/{ci}', [AsistenciaDocenteController::class, 'registrarEntrada'])->name('asistencia.entrada');
+    Route::post('/asistencias/salida/{ci}', [AsistenciaDocenteController::class, 'registrarSalida'])->name('asistencia.salida');
 
     Route::get('/estudiantes-por-curso', [AsistenciaEstudianteController::class, 'getEstudiantesPorCurso'])->name('get.curso.estudiante');
 

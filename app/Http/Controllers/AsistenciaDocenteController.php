@@ -15,4 +15,47 @@ class AsistenciaDocenteController extends Controller
 
         return view('docentes.asistencias', compact('personal', 'asistencias'));
     }
+
+    public function registrarEntrada($id)
+    {
+        $hoy = now()->toDateString();
+
+        $yaExiste = AsistenciaDocente::where('id_personal', $id)
+            ->whereDate('fecha', $hoy)
+            ->first();
+
+        if ($yaExiste) {
+            return back()->with('warning', 'Ya se registró la entrada hoy.');
+        }
+
+        AsistenciaDocente::create([
+            'id_personal' => $id,
+            'fecha' => $hoy,
+            'hora_ingreso' => now()->format('H:i:s'),
+        ]);
+
+        return back()->with('success', 'Entrada registrada correctamente.');
+    }
+
+    public function registrarSalida($id)
+    {
+        $hoy = now()->toDateString();
+
+        $asistencia = AsistenciaDocente::where('id_personal', $id)
+            ->whereDate('fecha', $hoy)
+            ->first();
+
+        if (!$asistencia) {
+            return back()->with('error', 'No se puede registrar salida sin haber registrado entrada.');
+        }
+
+        if ($asistencia->hora_salida) {
+            return back()->with('warning', 'Ya se registró la salida hoy.');
+        }
+
+        $asistencia->hora_salida = now()->format('H:i:s');
+        $asistencia->save();
+
+        return back()->with('success', 'Salida registrada correctamente.');
+    }
 }

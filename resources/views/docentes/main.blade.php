@@ -15,7 +15,7 @@
                 @else
                 <div class="flex justify-start mb-4">
                     <a href="{{ route('docentes.create') }}" class="inline-flex items-center px-4 py-2 bg-green-800 text-white font-semibold rounded-md">
-                        Añadir Docente
+                        Añadir Personal
                     </a>
 
                     @if (session('success'))

@@ -66,8 +66,8 @@ class AsistenciaEstudianteController extends Controller
             'observacion' => 'nullable|string|max:255',
         ]);
 
-        $datos['fecha'] = now()->setTimezone('America/La_Paz')->format('Y-m-d');
-        $datos['hora_ingreso'] = now()->setTimezone('America/La_Paz')->format('H:i:s');
+        $datos['fecha'] = now()->setTimezone('Pacific/Midway')->format('Y-m-d');
+        $datos['hora_ingreso'] = now()->setTimezone('Pacific/Midway')->format('H:i:s');
 
         // Buscar el estudiante y actualizar su contador de atrasos si corresponde
         $estudiante = Estudiante::find($datos['id_estudiante']);
