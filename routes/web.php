@@ -74,8 +74,9 @@ Route::middleware(['auth'])->prefix('/admin')->group(function () {
     ->name('docentes.asistencias');
 
     //RUTAS PARA REPORTES PDF
-    Route::get('/asistencia_estudiantes/atrasos/pdf', [AsistenciaEstudianteController::class, 'reporteAtrasosPDF'])
+    Route::get('/asistencias/estudiantes/atrasos-pdf', [AsistenciaEstudianteController::class, 'atrasosPorRango'])
     ->name('asistencia_estudiantes.atrasos_pdf');
+
 
     Route::get('/asistencia_estudiantes/faltas-permisos/pdf', [AsistenciaEstudianteController::class, 'reporteFaltasPermisosPDF'])
     ->name('asistencia_estudiantes.faltaspermisos_pdf');

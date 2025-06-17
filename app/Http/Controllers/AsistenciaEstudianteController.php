@@ -150,17 +150,28 @@ class AsistenciaEstudianteController extends Controller
         return view('asistencia_estudiantes.faltas_permisos', compact('asistencias', 'cursos', 'cursoSeleccionado'));
     }
 
-    public function reporteAtrasosPDF()
+    public function atrasosPorRango(Request $request)
     {
-        $asistencias = AsistenciaEstudiante::with('estudiante.curso')
+        $request->validate([
+            'desde' => 'required|date',
+            'hasta' => 'required|date|after_or_equal:desde',
+        ]);
+
+        $asistencias = AsistenciaEstudiante::whereBetween('fecha', [$request->desde, $request->hasta])
             ->where('estado', 'Atraso')
-            ->orderBy('fecha', 'desc')
+            ->with('estudiante')
+            ->orderBy('fecha')
             ->get();
 
-        $fecha = now()->format('d/m/Y');
+            $fecha = now()->format('d/m/Y');
+            $pdf = PDF::loadView('reportes.atrasos', [
+            'asistencias' => $asistencias,
+            'desde' => $request->desde,
+            'hasta' => $request->hasta,
+            'fecha' => $fecha,
+        ])->setPaper('A4', 'landscape');
 
-        $pdf = Pdf::loadView('reportes.atrasos', compact('asistencias', 'fecha'))->setPaper('A4', 'portrait');
-        return $pdf->download('reporte_atrasos.pdf');
+        return $pdf->download('atrasos_estudiantes.pdf');
     }
 
     public function reporteFaltasPermisosPDF()
