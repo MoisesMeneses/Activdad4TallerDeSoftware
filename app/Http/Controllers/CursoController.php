@@ -72,7 +72,7 @@ class CursoController extends Controller
         // Mostrar el curso con sus asignaturas y docentes
         $asignaturas = $curso->asignaturas()
             ->with('docente')
-            ->orderBy('nombre_materia')
+            //->orderBy('nombre_materia')
             ->get();
         return view('curso.show', compact('curso', 'asignaturas'));
     }
