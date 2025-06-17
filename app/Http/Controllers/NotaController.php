@@ -88,15 +88,14 @@ class NotaController extends Controller
         $request->validate([
             'materia_id' => 'required|exists:materias,id',
             'curso_id' => 'required|exists:cursos,id',
-            'trimestre' => 'required|in:1,2,3',
+            'trimestre' => 'required|integer|min:1|max:3',
             'notas' => 'required|array',
         ]);
 
-        $trimestre = $request->trimestre ?? 1;
         $ciDocente = auth()->user()->personal_ci;
 
-        // Buscar la asignación válida para ese docente, materia y curso
-        $asignacion = \App\Models\pivot\AsignacionCursoMateria::where([
+        // Buscar la asignación correcta
+        $asignacion = AsignacionCursoMateria::where([
             ['materia_id', $request->materia_id],
             ['curso_id', $request->curso_id],
             ['docente_ci', $ciDocente],
@@ -106,18 +105,19 @@ class NotaController extends Controller
             return back()->with('error', 'No se encontró una asignación válida para registrar estas notas.');
         }
 
-        // Registrar o actualizar notas
         foreach ($request->notas as $id_estudiante => $puntaje) {
-            Nota::updateOrCreate(
-                [
-                    'estudiante_id' => $id_estudiante,
-                    'asignatura_id' => $asignacion->id,
-                    'trimestre' => $trimestre,
-                ],
-                [
-                    'puntaje' => $puntaje
-                ]
-            );
+            if (is_numeric($puntaje)) {
+                Nota::updateOrCreate(
+                    [
+                        'estudiante_id' => $id_estudiante,
+                        'asignatura_id' => $asignacion->id,
+                        'trimestre' => $request->trimestre,
+                    ],
+                    [
+                        'puntaje' => $puntaje
+                    ]
+                );
+            }
         }
 
         return redirect()->route('notas.seleccionar')->with('success', 'Notas guardadas correctamente.');
