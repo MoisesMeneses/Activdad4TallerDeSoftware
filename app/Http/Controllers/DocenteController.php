@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\AsistenciaDocente;
 use App\Models\Personal;
 use Illuminate\Http\Request;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class DocenteController extends Controller
 {
@@ -65,7 +66,7 @@ class DocenteController extends Controller
     /**
      * Mostrar el formulario para editar un docente.
      */
-   public function edit($ci)
+    public function edit($ci)
     {
         $docente = Personal::where('ci', $ci)->firstOrFail();
         $roles = \App\Models\Rol::all();
@@ -76,27 +77,37 @@ class DocenteController extends Controller
      */
     public function update(Request $request, $ci)
     {
-    $docente = Personal::where('ci', $ci)->firstOrFail();
+        $docente = Personal::where('ci', $ci)->firstOrFail();
 
-    $datos = $request->validate([
-        'nombres' => 'required|string|max:255',
-        'apell_paterno' => 'required|string|max:255',
-        'apell_materno' => 'required|string|max:255',
-        'carga_horaria' => 'nullable|integer',
-        'horarios_libres' => 'nullable|string',
-        'rol_id' => 'required|exists:roles,id',
-    ]);
+        $datos = $request->validate([
+            'nombres' => 'required|string|max:255',
+            'apell_paterno' => 'required|string|max:255',
+            'apell_materno' => 'required|string|max:255',
+            'carga_horaria' => 'nullable|integer',
+            'horarios_libres' => 'nullable|string',
+            'rol_id' => 'required|exists:roles,id',
+        ]);
 
-    $docente->update($datos);
-    return redirect()->route('docentes.index')->with('success', 'Docente actualizado correctamente.');
+        $docente->update($datos);
+        return redirect()->route('docentes.index')->with('success', 'Docente actualizado correctamente.');
     }
     /**
      * Eliminar un docente.
      */
-   public function destroy($docente)
+    public function destroy($docente)
     {
         $docente = Personal::where('ci', $docente)->firstOrFail();
         $docente->delete();
         return redirect()->route('docentes.index')->with('success', 'Docente eliminado correctamente.');
+    }
+
+    public function exportarDocentesPDF()
+    {
+       $docentes = Personal::all();
+
+        $pdf = PDF::loadView('reportes.docentes', compact('docentes'))
+            ->setPaper('A4', 'portrait');
+
+        return $pdf->download('personal_docente.pdf');
     }
 }

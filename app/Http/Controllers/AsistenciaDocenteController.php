@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\AsistenciaDocente;
 use App\Models\Personal;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class AsistenciaDocenteController extends Controller
 {
@@ -57,5 +58,29 @@ class AsistenciaDocenteController extends Controller
         $asistencia->save();
 
         return back()->with('success', 'Salida registrada correctamente.');
+    }
+
+    public function exportarPDF(Request $request)
+    {
+        $request->validate([
+            'desde' => 'required|date',
+            'hasta' => 'required|date|after_or_equal:desde',
+        ]);
+
+        $asistencias = AsistenciaDocente::whereBetween('fecha', [$request->desde, $request->hasta])
+            ->whereHas('personal.rol', function ($q) {
+                $q->where('name', 'docente');
+            })
+            ->with(['personal.rol'])
+            ->orderBy('fecha')
+            ->get();
+
+        $pdf = PDF::loadView('reportes.asistencias_docentes', [
+            'asistencias' => $asistencias,
+            'desde' => $request->desde,
+            'hasta' => $request->hasta
+        ])->setPaper('A4', 'landscape');
+
+        return $pdf->download('asistencias_docentes.pdf');
     }
 }

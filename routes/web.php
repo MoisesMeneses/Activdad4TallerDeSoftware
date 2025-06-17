@@ -87,6 +87,11 @@ Route::middleware(['auth'])->prefix('/admin')->group(function () {
 
     Route::get('/reporte/inventario/{ambiente_id}/pdf', [AmbienteInventarioController::class, 'exportarPDF'])
     ->name('reporte.inventario.pdf');
+
+    Route::get('/reportes/personal-docente', [DocenteController::class, 'exportarDocentesPDF'])->name('personal.pdf.docentes');
+
+    Route::get('/reportes/asistencias-docentes', [AsistenciaDocenteController::class, 'exportarPDF'])
+        ->name('asistencias.docentes.pdf');
     
     //RUTAS NOTAS
     Route::get('/notas/seleccionar', [NotaController::class, 'seleccionar'])->name('notas.seleccionar');
