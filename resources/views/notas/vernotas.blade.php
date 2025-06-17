@@ -35,71 +35,72 @@
         </form>
 
         @if ($materias->isNotEmpty())
-        <div class="flex justify-between items-center mt-4">
-            <h3 class="text-xl font-bold">
-                Notas de {{ $estudianteSeleccionado->nombres ?? 'Estudiante' }} {{ $estudianteSeleccionado->apell_paterno ?? '' }}
-            </h3>
+            <div class="flex justify-between items-center mt-4">
+                <h3 class="text-xl font-bold">
+                    Notas de {{ $estudianteSeleccionado->nombres ?? 'Estudiante' }} {{ $estudianteSeleccionado->apell_paterno ?? '' }}
+                </h3>
 
-            <a href="{{ route('notas.pdf', ['id_estudiante' => $estudianteSeleccionado->id]) }}"
-                class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded">
-                📄 Exportar PDF
-            </a>
-        </div>
+                <a href="{{ route('notas.pdf', ['id_estudiante' => $estudianteSeleccionado->id]) }}"
+                    class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded">
+                    📄 Exportar PDF
+                </a>
+            </div>
 
-        <table class="min-w-full bg-white shadow border mt-4">
-            <thead class="bg-gray-100">
-                <tr>
-                    <th class="py-2 px-4">Materia</th>
-                    <th class="py-2 px-4">1er Trimestre</th>
-                    <th class="py-2 px-4">2do Trimestre</th>
-                    <th class="py-2 px-4">3er Trimestre</th>
-                    <th class="py-2 px-4">Total</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach ($materias as $asignacion)
-                <tr>
-                    <td class="py-2 px-4 font-bold">{{ $asignacion->materia->nombre }}</td>
+            <table class="min-w-full bg-white shadow border mt-4">
+                <thead class="bg-gray-100">
+                    <tr>
+                        <th class="py-2 px-4">Materia</th>
+                        <th class="py-2 px-4">1er Trimestre</th>
+                        <th class="py-2 px-4">2do Trimestre</th>
+                        <th class="py-2 px-4">3er Trimestre</th>
+                        <th class="py-2 px-4">Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach ($materias as $asignacion)
+                        <tr>
+                            <td class="py-2 px-4 font-bold">{{ $asignacion->materia->nombre }}</td>
 
-                    <td class="py-2 px-4">
-                        @if (isset($notas[$asignacion->id]))
-                        {{ $notas[$asignacion->id]->where('trimestre', 1)->first()?->puntaje ?? '-' }}
-                        @else
-                        -
-                        @endif
-                    </td>
+                            <td class="py-2 px-4">
+                                @if (isset($notas[$asignacion->id]))
+                                {{ $notas[$asignacion->id]->where('trimestre', 1)->first()?->puntaje ?? '-' }}
+                                @else
+                                -
+                                @endif
+                            </td>
 
-                    <td class="py-2 px-4">
-                        @if (isset($notas[$asignacion->id]))
-                        {{ $notas[$asignacion->id]->where('trimestre', 2)->first()?->puntaje ?? '-' }}
-                        @else
-                        -
-                        @endif
-                    </td>
+                            <td class="py-2 px-4">
+                                @if (isset($notas[$asignacion->id]))
+                                {{ $notas[$asignacion->id]->where('trimestre', 2)->first()?->puntaje ?? '-' }}
+                                @else
+                                -
+                                @endif
+                            </td>
 
-                    <td class="py-2 px-4">
-                        @if (isset($notas[$asignacion->id]))
-                        {{ $notas[$asignacion->id]->where('trimestre', 3)->first()?->puntaje ?? '-' }}
-                        @else
-                        -
-                        @endif
-                    </td>
-
-                    <td class="py-2 px-4 font-bold">
-                        @if (isset($notas[$asignacion->id]))
-                        <?php
-                        $sumaNotas = $notas[$asignacion->id]->sum('puntaje');
-                        $cantidadTrimestres = $notas[$asignacion->id]->count();
-                        ?>
-                        {{ round($cantidadTrimestres > 0 ? $sumaNotas / $cantidadTrimestres : 0, 2) }}
-                        @else
-                        -
-                        @endif
-                    </td>
-                </tr>
-                @endforeach
-            </tbody>
-        </table>
+                            <td class="py-2 px-4">
+                                @if (isset($notas[$asignacion->id]))
+                                {{ $notas[$asignacion->id]->where('trimestre', 3)->first()?->puntaje ?? '-' }}
+                                @else
+                                -
+                                @endif
+                            </td>
+                            <td class="py-2 px-4 font-bold">
+                                @if (isset($notas[$asignacion->id]))
+                                                        <?php
+                                            $nota1 = $notas[$asignacion->id]->where('trimestre', 1)->first()?->puntaje ?? 0;
+                                            $nota2 = $notas[$asignacion->id]->where('trimestre', 2)->first()?->puntaje ?? 0;
+                                            $nota3 = $notas[$asignacion->id]->where('trimestre', 3)->first()?->puntaje ?? 0;
+                                            $promedio = ($nota1 + $nota2 + $nota3) / 3;
+                                    ?>
+                                                        {{ round($promedio, 2) }}
+                                @else
+                                    -
+                                @endif
+                            </td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
         @elseif (request()->id_estudiante)
         <div class="bg-yellow-200 text-yellow-800 p-4 rounded mt-4">
             Este estudiante aún no tiene notas registradas.
