@@ -3,9 +3,9 @@
 namespace Database\Seeders;
 
 use App\Models\Personal;
-use DB;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class PersonalSeeder extends Seeder
 {
@@ -49,7 +49,7 @@ class PersonalSeeder extends Seeder
             'rol_id' => 3,
         ]);
 
-        // Creamos un personal Secretaria
+        /* Creamos un personal Secretaria
         Personal::create([
             'ci'=> '00000003',
             'nombres' => 'Secretaria',
@@ -84,6 +84,6 @@ class PersonalSeeder extends Seeder
             'apell_materno' => '',
             'carga_horaria' => 0,
             'rol_id' => 7,
-        ]);
+        ]);*/
     }
 }

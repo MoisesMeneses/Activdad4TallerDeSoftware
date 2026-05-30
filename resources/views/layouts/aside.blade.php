@@ -51,12 +51,6 @@
             </x-nav-link>
             @endcan
 
-            @can('ver inventario')
-            <x-nav-link :href="route('ambiente.inventario.lista_cursos')" :active="request()->routeIs('ambiente.inventario.*')"
-                icon="icon-[mdi--box-variant]">
-                {{ __('Inventario') }}
-            </x-nav-link>
-            @endcan
 
             @can('ver nota')
             <x-nav-link :href="route('vernotas')" :active="request()->routeIs('vernotas')"
@@ -78,20 +72,6 @@
                 icon="icon-[mdi--invoice-schedule]">
     
                 {{ __('Horarios') }}
-            </x-nav-link>
-            @endcan
-
-            @can('ver asistencia')
-            <x-nav-link :href="route('asistencia_estudiantes.index')" :active="request()->routeIs('asistencia_estudiantes.*')"
-                icon="icon-[mdi--clock-alert]">
-                {{ __('Atrasos Estudiantes') }}
-            </x-nav-link>
-            @endcan
-
-            @can('ver curso')
-            <x-nav-link :href="route('curso.index')" :active="request()->routeIs('curso.*')"
-                icon="icon-[mdi--school]">
-                {{ __('Cursos') }}
             </x-nav-link>
             @endcan
 

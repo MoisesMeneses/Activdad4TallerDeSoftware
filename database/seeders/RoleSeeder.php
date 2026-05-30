@@ -64,7 +64,7 @@ class RoleSeeder extends Seeder
             'horario' => 'r',
             'asistencia' => 'crud',
         ]);
-        // id = 4
+        /* id = 4
         $this->asignarPermisos('secretaria', 4, [
             'usuario' => 'r',
             'personal' => 'crud',
@@ -99,6 +99,6 @@ class RoleSeeder extends Seeder
             'curso' => 'r',
         ]);
         // id = 8
-        $this->asignarPermisos('sin rol', 8, []);
+        $this->asignarPermisos('sin rol', 8, []);*/
     }
 }

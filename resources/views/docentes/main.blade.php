@@ -22,20 +22,6 @@
                         class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded">
                         📄 Descargar PDF Personal
                     </a>
-                    <form action="{{ route('asistencias.docentes.pdf') }}" method="GET" class="ml-auto flex items-end gap-3">
-                        <div>
-                            <label class="block text-sm mb-1">Desde:</label>
-                            <input type="date" name="desde" class="border px-2 py-1 rounded" required>
-                        </div>
-                        <div>
-                            <label class="block text-sm mb-1">Hasta:</label>
-                            <input type="date" name="hasta" class="border px-2 py-1 rounded" required>
-                        </div>
-                        <button type="submit"
-                            class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded h-[38px]">
-                            📄 Descargar Asistencias
-                        </button>
-                    </form>
                 </div>
 
                 <table class="min-w-full divide-y divide-gray-200">
